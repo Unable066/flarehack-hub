@@ -3,217 +3,199 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<meta name="theme-color" content="#0b0b14"/>
-<title>FlareHack Client v2.1</title>
+<meta name="theme-color" content="#0a0a12"/>
+<title>Flare AI · Hack Client v3</title>
 <style>
-:root{--bg:#08080f;--panel:#12121c;--accent:#7c5cff;--cyan:#00e5ff;--green:#3dff9a;--text:#f0f0f8;--muted:#8a8aa0;--border:rgba(124,92,255,.25)}
+:root{
+  --bg:#0a0a12;--panel:#12121c;--panel2:#181824;--accent:#7c5cff;--cyan:#00e5ff;
+  --green:#3dff9a;--text:#f0f0f8;--muted:#8a8aa0;--border:rgba(124,92,255,.28);
+  --user:#1e1e2e;--ai:#161622;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
-body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 70% 40% at 20% 0%,rgba(124,92,255,.12),transparent),radial-gradient(1px 1px at 20% 30%,rgba(255,255,255,.35),transparent);pointer-events:none;z-index:0}
-.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:.75rem;padding:.7rem 1rem;background:rgba(8,8,15,.9);border-bottom:1px solid var(--border)}
-.logo{font-weight:700;font-size:1.15rem;background:linear-gradient(120deg,#fff,var(--cyan),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
-.logo span{font-weight:400;opacity:.7;font-size:.75rem;margin-left:.35rem}
-.badge{font-size:.65rem;padding:.2rem .5rem;border-radius:999px;background:rgba(124,92,255,.2);color:var(--accent);border:1px solid var(--border);margin-left:auto}
-.layout{position:relative;z-index:1;display:grid;grid-template-columns:210px 1fr;min-height:calc(100vh - 52px)}
-@media(max-width:720px){.layout{grid-template-columns:1fr}.sidebar{display:none}.sidebar.open{display:block;position:fixed;inset:52px 0 0 0;z-index:30;background:var(--panel)}}
-.sidebar{background:rgba(18,18,28,.95);border-right:1px solid var(--border);padding:1rem .75rem;overflow-y:auto}
-.nav-item{display:flex;align-items:center;gap:.55rem;padding:.55rem .75rem;border-radius:10px;cursor:pointer;color:var(--muted);font-size:.88rem;margin-bottom:.15rem}
-.nav-item:hover,.nav-item.on{background:rgba(124,92,255,.15);color:var(--text)}
-.nav-item.on{border:1px solid var(--border)}
-.nav-sec{font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:.75rem .75rem .3rem}
-.main{padding:1.2rem 1.2rem 3rem}
-.pt{font-size:1.15rem;font-weight:600;margin-bottom:.3rem}
-.ps{font-size:.8rem;color:var(--muted);margin-bottom:1rem}
-.hint{background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.2);border-radius:10px;padding:.7rem .85rem;font-size:.78rem;color:var(--muted);line-height:1.45;margin-bottom:1rem}
-.hint b{color:var(--cyan)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.65rem}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:1rem .75rem;text-align:center;cursor:pointer;transition:.15s;text-decoration:none;color:var(--text);display:block}
-.card:hover{border-color:var(--cyan);box-shadow:0 0 20px rgba(0,229,255,.15);transform:translateY(-2px)}
-.card .em{font-size:1.8rem;margin-bottom:.35rem}
-.card .nm{font-size:.85rem;font-weight:600}
-.card .sb{font-size:.65rem;color:var(--muted);margin-top:.2rem}
-.feat{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:.85rem 1rem;display:flex;align-items:center;gap:.85rem;margin-bottom:.55rem}
-.feat .ib{width:40px;height:40px;border-radius:10px;background:rgba(124,92,255,.15);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
-.feat .info{flex:1;min-width:0}
-.feat .nm{font-size:.92rem;font-weight:600}
-.feat .ds{font-size:.72rem;color:var(--muted);margin-top:.12rem}
-.btn{padding:.4rem .85rem;border-radius:8px;border:1px solid var(--border);background:rgba(124,92,255,.2);color:var(--text);font-size:.78rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
-.btn:hover{background:rgba(124,92,255,.35)}
-.btn.p{background:var(--accent);color:#fff;border-color:var(--accent)}
-.btn.c{background:rgba(0,229,255,.15);color:var(--cyan);border-color:rgba(0,229,255,.35)}
-.row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
-#toast{position:fixed;bottom:1.4rem;left:50%;transform:translateX(-50%) translateY(80px);background:#1a1a28;border:1px solid var(--green);color:var(--green);padding:.55rem 1.1rem;border-radius:999px;font-size:.85rem;font-weight:600;z-index:100;opacity:0;transition:.25s;pointer-events:none}
-#toast.on{transform:translateX(-50%) translateY(0);opacity:1}
-#float{display:none;position:fixed;top:70px;right:14px;width:300px;max-height:70vh;background:rgba(18,18,28,.98);border:1px solid var(--border);border-radius:14px;z-index:60;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.5);overflow:hidden}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
+body{display:flex;flex-direction:column;overflow:hidden}
+.top{height:52px;display:flex;align-items:center;gap:.75rem;padding:0 1rem;background:rgba(10,10,18,.95);border-bottom:1px solid var(--border);flex-shrink:0;z-index:40}
+.logo{font-weight:700;font-size:1.1rem;background:linear-gradient(120deg,#fff,var(--cyan),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.02em}
+.logo span{font-weight:500;opacity:.55;font-size:.7rem;margin-left:.4rem}
+.badge{margin-left:auto;font-size:.65rem;padding:.2rem .55rem;border-radius:999px;background:rgba(124,92,255,.18);color:var(--accent);border:1px solid var(--border)}
+.iconbtn{background:none;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:.3rem .55rem;cursor:pointer;font-size:.85rem}
+.iconbtn:hover{color:var(--text);border-color:var(--accent)}
+.shell{display:flex;flex:1;min-height:0}
+.side{width:220px;background:rgba(18,18,28,.97);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;overflow:hidden}
+.side-top{padding:.85rem .75rem .4rem;display:flex;gap:.4rem;align-items:center}
+.newchat{flex:1;background:rgba(124,92,255,.15);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:.5rem .7rem;font-size:.82rem;font-weight:600;cursor:pointer;text-align:left}
+.newchat:hover{background:rgba(124,92,255,.28)}
+.side-scroll{flex:1;overflow-y:auto;padding:.4rem .55rem 1rem}
+.nav-sec{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:.7rem .55rem .25rem}
+.nav{display:flex;align-items:center;gap:.5rem;padding:.48rem .65rem;border-radius:9px;cursor:pointer;color:var(--muted);font-size:.84rem;margin-bottom:2px}
+.nav:hover,.nav.on{background:rgba(124,92,255,.14);color:var(--text)}
+.nav.on{border:1px solid var(--border)}
+.side-foot{padding:.6rem .75rem;border-top:1px solid var(--border);font-size:.7rem;color:var(--muted)}
+.side-foot a{color:var(--accent);text-decoration:none}
+.main{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
+.chat-area{flex:1;overflow-y:auto;padding:1.4rem 1.2rem 1rem;display:flex;flex-direction:column;gap:1rem}
+.welcome{text-align:center;padding:2.5rem 1rem 1rem;max-width:560px;margin:0 auto}
+.welcome h1{font-size:1.55rem;font-weight:650;margin-bottom:.4rem;background:linear-gradient(120deg,#fff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome p{color:var(--muted);font-size:.9rem;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin-top:1.1rem}
+.chip{background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:.4rem .85rem;font-size:.78rem;cursor:pointer;color:var(--text)}
+.chip:hover{border-color:var(--cyan);color:var(--cyan)}
+.msg{max-width:720px;margin:0 auto;width:100%;display:flex;gap:.7rem}
+.msg .av{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;flex-shrink:0}
+.msg.user .av{background:var(--panel2);border:1px solid var(--border)}
+.msg .bubble{background:var(--ai);border:1px solid var(--border);border-radius:14px;padding:.75rem .95rem;font-size:.9rem;line-height:1.5;flex:1}
+.msg.user .bubble{background:var(--user)}
+.msg .bubble pre{background:#0d0d16;border-radius:8px;padding:.6rem;font-size:.75rem;overflow-x:auto;margin:.5rem 0;color:#a8e6cf}
+.msg .bubble a{color:var(--cyan)}
+.msg .bubble .act{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.msg .bubble .btn{padding:.35rem .7rem;border-radius:8px;border:1px solid var(--border);background:rgba(124,92,255,.2);color:var(--text);font-size:.75rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+.msg .bubble .btn:hover{background:rgba(124,92,255,.35)}
+.msg .bubble .btn.p{background:var(--accent);color:#fff;border-color:var(--accent)}
+.msg .bubble .btn.c{background:rgba(0,229,255,.12);color:var(--cyan);border-color:rgba(0,229,255,.35)}
+.input-wrap{padding:.75rem 1rem 1rem;border-top:1px solid var(--border);background:rgba(10,10,18,.92);flex-shrink:0}
+.input-box{max-width:720px;margin:0 auto;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:.55rem .7rem;display:flex;align-items:flex-end;gap:.45rem;box-shadow:0 0 0 1px rgba(124,92,255,.08)}
+.input-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px rgba(124,92,255,.2)}
+.input-box textarea{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-size:.92rem;resize:none;max-height:120px;min-height:24px;line-height:1.4;font-family:inherit}
+.tools{display:flex;gap:.25rem;align-items:center}
+.tool{width:34px;height:34px;border-radius:10px;border:none;background:transparent;color:var(--muted);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center}
+.tool:hover{background:rgba(124,92,255,.15);color:var(--text)}
+.tool.on{color:var(--cyan);background:rgba(0,229,255,.12)}
+.send{width:36px;height:36px;border-radius:12px;border:none;background:var(--accent);color:#fff;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center}
+.send:hover{filter:brightness(1.1)}
+.hintbar{max-width:720px;margin:0 auto .45rem;font-size:.7rem;color:var(--muted);display:flex;gap:.8rem;flex-wrap:wrap}
+.hintbar b{color:var(--cyan)}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:80;align-items:center;justify-content:center;padding:1rem}
+.overlay.on{display:flex}
+.modal{background:var(--panel);border:1px solid var(--border);border-radius:16px;width:100%;max-width:420px;max-height:80vh;overflow:auto;padding:1.1rem}
+.modal h3{font-size:1rem;margin-bottom:.6rem}
+.modal label{display:block;font-size:.75rem;color:var(--muted);margin:.5rem 0 .25rem}
+.modal select,.modal textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:.55rem .7rem;font-size:.85rem;font-family:inherit}
+.modal textarea{min-height:110px;resize:vertical}
+.modal .row{display:flex;gap:.5rem;margin-top:1rem;justify-content:flex-end}
+.modal .btn{padding:.4rem .85rem;border-radius:8px;border:1px solid var(--border);background:rgba(124,92,255,.2);color:var(--text);font-size:.8rem;font-weight:600;cursor:pointer}
+.modal .btn.p{background:var(--accent);color:#fff;border-color:var(--accent)}
+#float{display:none;position:fixed;top:70px;right:14px;width:310px;max-height:72vh;background:rgba(18,18,28,.98);border:1px solid var(--border);border-radius:14px;z-index:70;flex-direction:column;box-shadow:0 14px 44px rgba(0,0,0,.55);overflow:hidden}
 #float.on{display:flex}
-#float .hd{padding:.65rem .85rem;background:rgba(124,92,255,.15);font-weight:700;display:flex;justify-content:space-between;align-items:center;cursor:move;user-select:none}
-#float .bd{padding:.75rem;overflow-y:auto;font-size:.82rem}
+#float .hd{padding:.65rem .85rem;background:rgba(124,92,255,.15);font-weight:700;display:flex;justify-content:space-between;align-items:center;cursor:move;user-select:none;font-size:.9rem}
+#float .bd{padding:.7rem;overflow-y:auto;font-size:.82rem}
 #float .cl{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem}
+.fline{display:flex;justify-content:space-between;align-items:center;padding:.42rem 0;border-bottom:1px solid #222}
 .tog{width:42px;height:22px;border-radius:999px;background:#2a2a3a;border:1px solid #3a3a4a;position:relative;cursor:pointer;flex-shrink:0}
 .tog.on{background:rgba(124,92,255,.5);border-color:var(--accent)}
 .tog::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}
 .tog.on::after{left:22px;background:var(--cyan)}
-.fline{display:flex;justify-content:space-between;align-items:center;padding:.45rem 0;border-bottom:1px solid #222}
-footer{text-align:center;padding:1.4rem;font-size:.72rem;color:var(--muted)}
-footer a{color:var(--accent);text-decoration:none}
-.menu{display:none;background:none;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:.3rem .55rem;cursor:pointer}
-@media(max-width:720px){.menu{display:block}}
-.code{background:#0d0d16;border:1px solid var(--border);border-radius:10px;padding:.75rem;font-family:ui-monospace,monospace;font-size:.7rem;color:#a8e6cf;word-break:break-all;max-height:120px;overflow:auto;margin:.5rem 0}
-.openbar{background:rgba(61,255,154,.08);border:1px solid rgba(61,255,154,.3);border-radius:10px;padding:.7rem .85rem;font-size:.78rem;margin-bottom:1rem;line-height:1.45}
-.openbar a{color:var(--green);font-weight:700}
+#toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(80px);background:#1a1a28;border:1px solid var(--green);color:var(--green);padding:.55rem 1.15rem;border-radius:999px;font-size:.85rem;font-weight:600;z-index:100;opacity:0;transition:.25s;pointer-events:none}
+#toast.on{transform:translateX(-50%) translateY(0);opacity:1}
+.live{display:none;position:absolute;top:10px;right:12px;background:rgba(61,255,154,.12);border:1px solid rgba(61,255,154,.4);color:var(--green);font-size:.72rem;padding:.3rem .65rem;border-radius:999px;z-index:20}
+.live.on{display:block}
+@media(max-width:720px){
+  .side{display:none}.side.open{display:flex;position:fixed;inset:52px 0 0 0;z-index:50;width:100%}
+}
 </style>
 </head>
 <body>
-<div class="topbar">
-  <button class="menu" id="menuBtn">☰</button>
-  <div class="logo">FlareHack <span>v2.1</span></div>
-  <span class="badge">FREE · GitHub</span>
-</div>
-<div class="layout">
-<aside class="sidebar" id="sidebar">
-  <div class="nav-sec">Platforms</div>
-  <div class="nav-item on" data-v="home">🏠 Home</div>
-  <div class="nav-item" data-v="gimkit">💰 Gimkit</div>
-  <div class="nav-item" data-v="kahoot">🎯 Kahoot</div>
-  <div class="nav-item" data-v="blooket">📦 Blooket</div>
-  <div class="nav-item" data-v="chess">♟ Chess</div>
-  <div class="nav-item" data-v="www">✍️ WeWillWrite</div>
-  <div class="nav-item" data-v="quizizz">❓ Quizizz</div>
-  <div class="nav-sec">Tools</div>
-  <div class="nav-item" data-v="client">⚡ Float Client</div>
-  <div class="nav-item" data-v="bms">🔖 Bookmarklets</div>
-  <div class="nav-item" data-v="how">📖 How to use</div>
-</aside>
-<main class="main">
-
-<div class="view" id="v-home">
-  <div class="pt">FlareHack Client</div>
-  <div class="ps">Valance / X-GUI style · all scripts hosted on GitHub</div>
-  <div class="openbar">
-    <b>Open this page correctly:</b><br>
-    1. Best: <a href="https://htmlpreview.github.io/?https://github.com/Unable066/flarehack-hub/blob/main/index.html" target="_blank" rel="noopener">htmlpreview link (click me)</a><br>
-    2. Or deploy Cloudflare Pages from the repo (empty build, output /)<br>
-    3. Raw GitHub text URL does <b>not</b> run JS — use preview or Pages.
-  </div>
-  <div class="hint"><b>How hacks work:</b> click a platform card → site opens in a new tab → copy the script → paste into that tab’s address bar (or Console if allowed).</div>
-  <div class="grid">
-    <a class="card" href="https://www.gimkit.com/join" target="_blank" rel="noopener" data-go="gimkit"><div class="em">💰</div><div class="nm">Gimkit</div><div class="sb">open + tools</div></a>
-    <a class="card" href="https://kahoot.it" target="_blank" rel="noopener" data-go="kahoot"><div class="em">🎯</div><div class="nm">Kahoot</div><div class="sb">open + tools</div></a>
-    <a class="card" href="https://play.blooket.com" target="_blank" rel="noopener" data-go="blooket"><div class="em">📦</div><div class="nm">Blooket</div><div class="sb">open + tools</div></a>
-    <a class="card" href="https://www.chess.com" target="_blank" rel="noopener" data-go="chess"><div class="em">♟</div><div class="nm">Chess</div><div class="sb">blocker · helper</div></a>
-    <a class="card" href="https://join.wewillwrite.com" target="_blank" rel="noopener" data-go="www"><div class="em">✍️</div><div class="nm">WeWillWrite</div><div class="sb">draft pad</div></a>
-    <a class="card" href="https://quizizz.com/join" target="_blank" rel="noopener" data-go="quizizz"><div class="em">❓</div><div class="nm">Quizizz</div><div class="sb">highlight</div></a>
-    <div class="card" id="goClient"><div class="em">⚡</div><div class="nm">Float Client</div><div class="sb">launch panel</div></div>
-    <div class="card" data-v="bms"><div class="em">🔖</div><div class="nm">Bookmarklets</div><div class="sb">all scripts</div></div>
-  </div>
+<div class="top">
+  <button class="iconbtn" id="menuBtn" title="Menu">☰</button>
+  <div class="logo">Flare AI <span>v3 · Hack Client</span></div>
+  <button class="iconbtn" id="modelBtn" title="Model">✦ Flare-1</button>
+  <button class="iconbtn" id="instBtn" title="Custom instructions">⚙</button>
+  <span class="badge">GitHub · FREE</span>
 </div>
 
-<div class="view" id="v-gimkit" style="display:none">
-  <div class="pt">💰 Gimkit</div>
-  <div class="ps">Open site, then copy a script and run it on that tab</div>
-  <div class="row"><a class="btn p" href="https://www.gimkit.com/join" target="_blank" rel="noopener">Open Gimkit →</a></div>
-  <div style="height:.8rem"></div>
-  <div class="feat"><div class="ib">🎯</div><div class="info"><div class="nm">Answer Highlighter</div><div class="ds">Greens correct answers</div></div><button class="btn c" data-k="gimkit-hl">Copy</button></div>
-  <div class="feat"><div class="ib">⚡</div><div class="info"><div class="nm">Auto Answer</div><div class="ds">Clicks correct when found</div></div><button class="btn c" data-k="gimkit-auto">Copy</button></div>
-  <div class="feat"><div class="ib">📊</div><div class="info"><div class="nm">Money Logger</div><div class="ds">Logs money to console</div></div><button class="btn c" data-k="gimkit-log">Copy</button></div>
-</div>
+<div class="shell">
+  <aside class="side" id="side">
+    <div class="side-top">
+      <button class="newchat" id="newChat">＋ New chat</button>
+    </div>
+    <div class="side-scroll">
+      <div class="nav-sec">Platforms</div>
+      <div class="nav on" data-act="home">🏠 Home / Chat</div>
+      <div class="nav" data-act="gimkit">💰 Gimkit</div>
+      <div class="nav" data-act="kahoot">🎯 Kahoot</div>
+      <div class="nav" data-act="blooket">📦 Blooket</div>
+      <div class="nav" data-act="chess">♟ Chess</div>
+      <div class="nav" data-act="www">✍️ WeWillWrite</div>
+      <div class="nav" data-act="quizizz">❓ Quizizz</div>
+      <div class="nav" data-act="ixl">📚 IXL</div>
+      <div class="nav-sec">Client</div>
+      <div class="nav" data-act="float">⚡ Float Panel</div>
+      <div class="nav" data-act="scripts">🔖 All Scripts</div>
+      <div class="nav" data-act="how">📖 How to use</div>
+    </div>
+    <div class="side-foot">
+      <a href="https://github.com/Unable066/flarehack-hub" target="_blank" rel="noopener">github.com/Unable066/flarehack-hub</a>
+    </div>
+  </aside>
 
-<div class="view" id="v-kahoot" style="display:none">
-  <div class="pt">🎯 Kahoot</div>
-  <div class="ps">Open site, copy script, paste on kahoot tab</div>
-  <div class="row"><a class="btn p" href="https://kahoot.it" target="_blank" rel="noopener">Open Kahoot →</a></div>
-  <div style="height:.8rem"></div>
-  <div class="feat"><div class="ib">🟩</div><div class="info"><div class="nm">Answer Highlighter</div><div class="ds">Outline correct green</div></div><button class="btn c" data-k="kahoot-hl">Copy</button></div>
-  <div class="feat"><div class="ib">🤖</div><div class="info"><div class="nm">Auto Click</div><div class="ds">Clicks correct answer</div></div><button class="btn c" data-k="kahoot-auto">Copy</button></div>
-  <div class="feat"><div class="ib">⏱️</div><div class="info"><div class="nm">Fast Answer</div><div class="ds">Shortens delays</div></div><button class="btn c" data-k="kahoot-fast">Copy</button></div>
-</div>
+  <div class="main">
+    <div class="live" id="liveBadge">● Screen live</div>
+    <div class="chat-area" id="chat">
+      <div class="welcome" id="welcome">
+        <h1>How can I help today?</h1>
+        <p>Flare AI · school-safe hack client. Ask for a platform, open a site, or launch the floating panel. All scripts live on GitHub.</p>
+        <div class="chips">
+          <div class="chip" data-q="Open Gimkit tools">Gimkit tools</div>
+          <div class="chip" data-q="Open Kahoot highlighter">Kahoot highlighter</div>
+          <div class="chip" data-q="Chess focus blocker">Chess blocker</div>
+          <div class="chip" data-q="Launch floating client">Floating client</div>
+          <div class="chip" data-q="How do I use this on Chromebook">Chromebook help</div>
+        </div>
+      </div>
+    </div>
 
-<div class="view" id="v-blooket" style="display:none">
-  <div class="pt">📦 Blooket</div>
-  <div class="ps">Client-side visual helpers</div>
-  <div class="row"><a class="btn p" href="https://play.blooket.com" target="_blank" rel="noopener">Open Blooket →</a></div>
-  <div style="height:.8rem"></div>
-  <div class="feat"><div class="ib">💵</div><div class="info"><div class="nm">Cash Prompt</div><div class="ds">Ask amount + log</div></div><button class="btn c" data-k="blooket-cash">Copy</button></div>
-  <div class="feat"><div class="ib">🏆</div><div class="info"><div class="nm">Tokens Visual</div><div class="ds">Bump displayed tokens</div></div><button class="btn c" data-k="blooket-tokens">Copy</button></div>
-  <div class="feat"><div class="ib">🔓</div><div class="info"><div class="nm">Unlock Visual</div><div class="ds">Clear locked styles</div></div><button class="btn c" data-k="blooket-blooks">Copy</button></div>
-</div>
-
-<div class="view" id="v-chess" style="display:none">
-  <div class="pt">♟ Chess</div>
-  <div class="ps">Works on chess.com / lichess / any board page</div>
-  <div class="row">
-    <a class="btn p" href="https://www.chess.com" target="_blank" rel="noopener">chess.com →</a>
-    <a class="btn" href="https://lichess.org" target="_blank" rel="noopener">lichess →</a>
-  </div>
-  <div style="height:.8rem"></div>
-  <div class="feat"><div class="ib">🚫</div><div class="info"><div class="nm">Focus Blocker</div><div class="ds">25min black overlay</div></div><button class="btn c" data-k="chess-block">Copy</button></div>
-  <div class="feat"><div class="ib">🔍</div><div class="info"><div class="nm">Helper Panel</div><div class="ds">Floating notes</div></div><button class="btn c" data-k="chess-help">Copy</button></div>
-  <div class="feat"><div class="ib">🎨</div><div class="info"><div class="nm">Board Colors</div><div class="ds">Custom square colors</div></div><button class="btn c" data-k="chess-color">Copy</button></div>
-</div>
-
-<div class="view" id="v-www" style="display:none">
-  <div class="pt">✍️ WeWillWrite</div>
-  <div class="ps">Floating pad + counter</div>
-  <div class="row"><a class="btn p" href="https://join.wewillwrite.com" target="_blank" rel="noopener">Open WeWillWrite →</a></div>
-  <div style="height:.8rem"></div>
-  <div class="feat"><div class="ib">📝</div><div class="info"><div class="nm">Draft Pad</div><div class="ds">Draggable notepad</div></div><button class="btn c" data-k="www-pad">Copy</button></div>
-  <div class="feat"><div class="ib">⏱️</div><div class="info"><div class="nm">Word Counter</div><div class="ds">Live word count</div></div><button class="btn c" data-k="www-count">Copy</button></div>
-</div>
-
-<div class="view" id="v-quizizz" style="display:none">
-  <div class="pt">❓ Quizizz</div>
-  <div class="ps">Highlight helpers</div>
-  <div class="row"><a class="btn p" href="https://quizizz.com/join" target="_blank" rel="noopener">Open Quizizz →</a></div>
-  <div style="height:.8rem"></div>
-  <div class="feat"><div class="ib">🟩</div><div class="info"><div class="nm">Answer Highlighter</div><div class="ds">Mark correct options</div></div><button class="btn c" data-k="quizizz-hl">Copy</button></div>
-</div>
-
-<div class="view" id="v-client" style="display:none">
-  <div class="pt">⚡ Floating Client</div>
-  <div class="ps">Valance-style panel on this page, or inject into game tab</div>
-  <button class="btn p" id="launchFloat">Launch Floating Client</button>
-  <div style="height:.8rem"></div>
-  <div class="hint">Copy the full inject below, open the game tab, paste into address bar.</div>
-  <div class="code" id="floatCode"></div>
-  <button class="btn c" data-k="float-full">Copy Full Client</button>
-</div>
-
-<div class="view" id="v-bms" style="display:none">
-  <div class="pt">🔖 All Bookmarklets</div>
-  <div class="ps">Every script — copy → paste on game tab</div>
-  <div id="bmList"></div>
-</div>
-
-<div class="view" id="v-how" style="display:none">
-  <div class="pt">📖 How to use</div>
-  <div class="openbar">
-    <b>Why “nothing opens”:</b> the raw GitHub URL shows source code text only. Use the <a href="https://htmlpreview.github.io/?https://github.com/Unable066/flarehack-hub/blob/main/index.html" target="_blank" rel="noopener">htmlpreview link</a> or Cloudflare Pages.
-  </div>
-  <div class="hint">
-    <b>1.</b> Open this hub via htmlpreview or Pages<br>
-    <b>2.</b> Click a platform card — site opens in a new tab<br>
-    <b>3.</b> Hit Copy on a hack → paste into the <b>game</b> tab address bar → Enter<br>
-    <b>4.</b> Chromebooks: if javascript: is blocked, use Console (if allowed) or ask for a Worker proxy next
-  </div>
-  <div class="row">
-    <a class="btn p" href="https://github.com/Unable066/flarehack-hub" target="_blank" rel="noopener">GitHub Repo →</a>
-    <a class="btn" href="https://htmlpreview.github.io/?https://github.com/Unable066/flarehack-hub/blob/main/index.html" target="_blank" rel="noopener">Open Live Preview →</a>
+    <div class="input-wrap">
+      <div class="hintbar">
+        <span><b>Open live:</b> <a href="https://htmlpreview.github.io/?https://raw.githubusercontent.com/Unable066/flarehack-hub/main/index.html" target="_blank" rel="noopener" style="color:var(--green)">htmlpreview link</a></span>
+        <span>or Cloudflare Pages from the repo</span>
+      </div>
+      <div class="input-box">
+        <div class="tools">
+          <button class="tool" id="micBtn" title="Mic">🎤</button>
+          <button class="tool" id="screenBtn" title="Screen live">🖥</button>
+        </div>
+        <textarea id="inp" rows="1" placeholder="Message Flare AI…"></textarea>
+        <button class="send" id="sendBtn" title="Send">➤</button>
+      </div>
+    </div>
   </div>
 </div>
 
-</main>
+<div class="overlay" id="modelModal">
+  <div class="modal">
+    <h3>Model</h3>
+    <label>Active model</label>
+    <select id="modelSel">
+      <option value="flare-1">Flare-1 (default)</option>
+      <option value="flare-fast">Flare-Fast</option>
+      <option value="flare-code">Flare-Code</option>
+    </select>
+    <div class="row">
+      <button class="btn" id="modelClose">Close</button>
+      <button class="btn p" id="modelSave">Save</button>
+    </div>
+  </div>
 </div>
-<footer>
-  <a href="https://github.com/Unable066/flarehack-hub" target="_blank" rel="noopener">github.com/Unable066/flarehack-hub</a>
-  · scripts live in this repo · FlareHack v2.1
-</footer>
+
+<div class="overlay" id="instModal">
+  <div class="modal">
+    <h3>Custom instructions</h3>
+    <label>How Flare should answer</label>
+    <textarea id="instText" placeholder="e.g. I'm in 9th grade. Explain simply and use examples. Keep answers short."></textarea>
+    <div class="row">
+      <button class="btn" id="instClose">Close</button>
+      <button class="btn p" id="instSave">Save</button>
+    </div>
+  </div>
+</div>
 
 <div id="float">
-  <div class="hd" id="floatDrag"><span>FlareHack Client</span><button class="cl" id="floatClose">✕</button></div>
+  <div class="hd" id="floatDrag"><span>Flare Client</span><button class="cl" id="floatClose">✕</button></div>
   <div class="bd">
-    <div class="fline"><span>Highlight answers</span><div class="tog" id="t-hl"></div></div>
+    <div class="fline"><span>Answer highlight</span><div class="tog" id="t-hl"></div></div>
     <div class="fline"><span>Auto click</span><div class="tog" id="t-auto"></div></div>
-    <div class="fline" style="border:0"><span>Focus overlay</span><button class="btn" id="btnFocus" style="padding:.25rem .6rem;font-size:.72rem">Start</button></div>
+    <div class="fline"><span>Money / cash log</span><div class="tog" id="t-log"></div></div>
+    <div class="fline" style="border:0"><span>Focus overlay</span><button class="btn" id="btnFocus" style="padding:.25rem .6rem;font-size:.72rem;background:rgba(124,92,255,.25);border:1px solid var(--border);color:var(--text);border-radius:8px;cursor:pointer">Start 25m</button></div>
+    <div style="margin-top:.7rem;font-size:.72rem;color:var(--muted)">Open a game tab first, then copy a script from chat.</div>
   </div>
 </div>
 <div id="toast">Copied!</div>
@@ -221,117 +203,256 @@ footer a{color:var(--accent);text-decoration:none}
 <script>
 (function(){
   var S = {
-    "gimkit-hl": "javascript:(function(){var s=document.createElement('style');s.textContent='.correct-answer,[data-correct=\"true\"],.answer-correct{outline:3px solid #3dff9a!important;background:rgba(61,255,154,.25)!important}';document.head.appendChild(s);function m(){document.querySelectorAll('[class*=\"answer\"],button').forEach(function(el){if(el.dataset.correct==='true'||(el.className&&el.className.indexOf('correct')>=0)){el.style.outline='3px solid #3dff9a';el.style.background='rgba(61,255,154,.25)'}});}new MutationObserver(m).observe(document.body,{childList:true,subtree:true});m();alert('Gimkit HL on');})();",
-    "gimkit-auto": "javascript:(function(){setInterval(function(){var c=document.querySelector('[data-correct=\"true\"],.correct-answer,.answer-correct');if(c)c.click();},400);alert('Gimkit auto on');})();",
-    "gimkit-log": "javascript:(function(){setInterval(function(){document.querySelectorAll('*').forEach(function(e){var t=e.innerText||'';if(/\\$[\\d,]+/.test(t)&&t.length<24)console.log('money',t);});},2000);alert('Logging money');})();",
-    "kahoot-hl": "javascript:(function(){var s=document.createElement('style');s.textContent='[data-functional-selector^=\"answer-\"].correct,button.correct{outline:4px solid #3dff9a!important;box-shadow:0 0 18px #3dff9a!important}';document.head.appendChild(s);alert('Kahoot HL on');})();",
-    "kahoot-auto": "javascript:(function(){setInterval(function(){var a=document.querySelector('[data-functional-selector^=\"answer-\"].correct,button.correct,[data-correct=\"true\"]');if(a)a.click();},300);alert('Kahoot auto on');})();",
-    "kahoot-fast": "javascript:(function(){var t=window.setTimeout;window.setTimeout=function(fn,ms){if(ms>200&&ms<6000)ms=50;return t(fn,ms);};alert('Delays cut');})();",
-    "blooket-cash": "javascript:(function(){var n=prompt('Cash amount?','999999');alert('Requested '+n+' — visual only on many modes');})();",
-    "blooket-tokens": "javascript:(function(){document.querySelectorAll('*').forEach(function(el){if(/token|xp|level/i.test(el.className||'')&&el.children.length<3){el.innerText=(el.innerText||'').replace(/\\d+/,'99999');}});alert('Tokens visual bump');})();",
-    "blooket-blooks": "javascript:(function(){document.querySelectorAll('[class*=\"locked\"],[class*=\"Locked\"],.locked').forEach(function(el){el.classList.remove('locked','Locked');el.style.filter='none';el.style.opacity='1';});alert('Locked styles cleared');})();",
-    "chess-block": "javascript:(function(){if(document.getElementById('fh-block'))return;var o=document.createElement('div');o.id='fh-block';o.style.cssText='position:fixed;inset:0;background:#000;z-index:2147483647;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-family:system-ui';o.innerHTML='<div style=\"font-size:1.3rem;margin-bottom:1rem\">Focus Mode</div><div id=\"fh-t\" style=\"font-size:2.4rem;font-weight:700\">25:00</div><button id=\"fh-end\" style=\"margin-top:1.4rem;padding:.55rem 1.1rem;border:none;border-radius:8px;background:#7c5cff;color:#fff;font-weight:700;cursor:pointer\">End early</button>';document.body.appendChild(o);var s=25*60;function tick(){var m=String(Math.floor(s/60)).padStart(2,'0');var sec=String(s%60).padStart(2,'0');var el=document.getElementById('fh-t');if(el)el.textContent=m+':'+sec;if(s<=0){o.remove();return;}s--;setTimeout(tick,1000);}tick();document.getElementById('fh-end').onclick=function(){o.remove();};})();",
-    "chess-help": "javascript:(function(){if(document.getElementById('fh-chess'))return;var p=document.createElement('div');p.id='fh-chess';p.style.cssText='position:fixed;top:80px;right:16px;width:260px;background:#12121c;border:1px solid rgba(124,92,255,.4);border-radius:12px;z-index:2147483646;color:#fff;font-family:system-ui';p.innerHTML='<div style=\"padding:.55rem .75rem;background:rgba(124,92,255,.2);font-weight:700\">Chess Helper <span id=\"fh-cx\" style=\"float:right;cursor:pointer\">✕</span></div><div style=\"padding:.65rem\"><textarea style=\"width:100%;height:120px;background:#0d0d16;border:1px solid #333;border-radius:8px;color:#fff;padding:.45rem\" placeholder=\"Moves / notes…\"></textarea></div>';document.body.appendChild(p);document.getElementById('fh-cx').onclick=function(){p.remove();};})();",
-    "chess-color": "javascript:(function(){var light=prompt('Light square','#eeeed2')||'#eeeed2';var dark=prompt('Dark square','#769656')||'#769656';var s=document.createElement('style');s.textContent='.board-layout-component [class*=\"square-light\"],.cg-board square.white{background:'+light+'!important}.board-layout-component [class*=\"square-dark\"],.cg-board square.black{background:'+dark+'!important}';document.head.appendChild(s);alert('Colors applied');})();",
-    "www-pad": "javascript:(function(){if(document.getElementById('fh-pad'))return;var p=document.createElement('div');p.id='fh-pad';p.style.cssText='position:fixed;bottom:20px;right:20px;width:300px;background:#12121c;border:1px solid rgba(0,229,255,.4);border-radius:12px;z-index:2147483646;color:#fff;font-family:system-ui';p.innerHTML='<div style=\"padding:.5rem .7rem;font-weight:700\">Draft Pad <span id=\"fh-pc\" style=\"float:right;cursor:pointer\">✕</span></div><textarea id=\"fh-ta\" style=\"width:100%;height:140px;background:#0d0d16;border:none;color:#fff;padding:.55rem\"></textarea>';document.body.appendChild(p);var ta=document.getElementById('fh-ta');ta.value=localStorage.getItem('fh-pad')||'';ta.oninput=function(){localStorage.setItem('fh-pad',ta.value);};document.getElementById('fh-pc').onclick=function(){p.remove();};})();",
-    "www-count": "javascript:(function(){if(document.getElementById('fh-wc'))return;var w=document.createElement('div');w.id='fh-wc';w.style.cssText='position:fixed;bottom:16px;left:16px;background:#12121c;border:1px solid #7c5cff;padding:.45rem .75rem;border-radius:8px;color:#fff;font:600 .85rem system-ui;z-index:2147483646';document.body.appendChild(w);setInterval(function(){var t=document.body.innerText||'';w.textContent=t.trim().split(/\\s+/).filter(Boolean).length+' words';},1000);})();",
-    "quizizz-hl": "javascript:(function(){var s=document.createElement('style');s.textContent='.option.correct,.correct-answer,[data-cy*=\"correct\"]{outline:3px solid #3dff9a!important;background:rgba(61,255,154,.2)!important}';document.head.appendChild(s);alert('Quizizz HL on');})();",
-    "float-full": "javascript:(function(){if(document.getElementById('fh-client'))return;var c=document.createElement('div');c.id='fh-client';c.style.cssText='position:fixed;top:60px;right:12px;width:280px;background:rgba(18,18,28,.97);border:1px solid rgba(124,92,255,.45);border-radius:14px;z-index:2147483647;color:#f0f0f8;font-family:system-ui;box-shadow:0 12px 40px rgba(0,0,0,.55)';c.innerHTML='<div style=\"padding:.6rem .75rem;background:rgba(124,92,255,.18);font-weight:700;display:flex;justify-content:space-between\"><span>FlareHack</span><span id=\"fh-cl\" style=\"cursor:pointer\">✕</span></div><div style=\"padding:.65rem;font-size:.82rem\"><label style=\"display:flex;justify-content:space-between;padding:.35rem 0\"><span>Highlight</span><input type=\"checkbox\" id=\"fh-hl\"></label><label style=\"display:flex;justify-content:space-between;padding:.35rem 0\"><span>Auto click</span><input type=\"checkbox\" id=\"fh-auto\"></label><button id=\"fh-focus\" style=\"margin-top:.6rem;width:100%;padding:.45rem;border:none;border-radius:8px;background:#7c5cff;color:#fff;font-weight:700;cursor:pointer\">Focus blocker</button></div>';document.body.appendChild(c);document.getElementById('fh-cl').onclick=function(){c.remove();};var st=document.createElement('style');document.head.appendChild(st);document.getElementById('fh-hl').onchange=function(e){st.textContent=e.target.checked?'.correct,[data-correct=\"true\"],.answer-correct{outline:3px solid #3dff9a!important;background:rgba(61,255,154,.25)!important}':'';};var iv;document.getElementById('fh-auto').onchange=function(e){if(e.target.checked){iv=setInterval(function(){var a=document.querySelector('.correct,[data-correct=\"true\"],.answer-correct');if(a)a.click();},350);}else clearInterval(iv);};document.getElementById('fh-focus').onclick=function(){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:#000;z-index:2147483647;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.4rem';o.textContent='Focus — click to exit';o.onclick=function(){o.remove();};document.body.appendChild(o);};})();"
+    "gimkit-hl": "javascript:(function(){var s=document.createElement('style');s.textContent='.correct-answer,[data-correct=\"true\"],.answer-correct,[class*=\"correct\"]{outline:3px solid #3dff9a!important;background:rgba(61,255,154,.22)!important}';document.head.appendChild(s);function m(){document.querySelectorAll('[class*=\"answer\"],button,[role=\"button\"]').forEach(function(el){var t=(el.innerText||'')+(el.className||'');if(/correct|right/i.test(t)||el.dataset.correct==='true'){el.style.outline='3px solid #3dff9a';el.style.background='rgba(61,255,154,.22)'}});}new MutationObserver(m).observe(document.body,{childList:true,subtree:true});m();alert('Gimkit HL on');})();",
+    "gimkit-auto": "javascript:(function(){setInterval(function(){var c=document.querySelector('[data-correct=\"true\"],.correct-answer,.answer-correct');if(c)c.click();},350);alert('Gimkit auto-click on');})();",
+    "gimkit-energy": "javascript:(function(){try{var k=Object.keys(localStorage);k.forEach(function(x){if(/energy|power|gimkit/i.test(x)){try{localStorage.setItem(x,'99999')}catch(e){}}});alert('Energy keys bumped (visual/client)');}catch(e){alert(e)}});",
+    "kahoot-hl": "javascript:(function(){var s=document.createElement('style');s.textContent='[data-functional-selector^=\"answer-\"].correct,button.correct,[class*=\"correct\"]{outline:4px solid #3dff9a!important;box-shadow:0 0 16px #3dff9a!important}';document.head.appendChild(s);new MutationObserver(function(){document.querySelectorAll('[data-functional-selector^=\"answer-\"]').forEach(function(b){if(b.classList.contains('correct')||b.getAttribute('aria-label')&&/correct/i.test(b.getAttribute('aria-label'))){b.style.outline='4px solid #3dff9a'}});}).observe(document.body,{childList:true,subtree:true});alert('Kahoot HL on');})();",
+    "kahoot-auto": "javascript:(function(){setInterval(function(){var c=document.querySelector('[data-functional-selector^=\"answer-\"].correct,button.correct');if(c)c.click();},300);alert('Kahoot auto on');})();",
+    "kahoot-fast": "javascript:(function(){var s=document.createElement('style');s.textContent='*{animation-duration:.01s!important;transition-duration:.01s!important}';document.head.appendChild(s);alert('Fast mode');})();",
+    "blooket-cash": "javascript:(function(){var n=prompt('Cash amount to display (visual)','99999');if(n==null)return;document.querySelectorAll('*').forEach(function(e){var t=e.childNodes;for(var i=0;i<t.length;i++){if(t[i].nodeType===3&&/\\$[\\d,]+/.test(t[i].textContent)&&t[i].textContent.length<18){t[i].textContent='$'+n}}});alert('Cash visual set');})();",
+    "blooket-tokens": "javascript:(function(){document.querySelectorAll('*').forEach(function(e){if(e.childNodes.length===1&&e.childNodes[0].nodeType===3){var t=e.textContent.trim();if(/^\\d+$/.test(t)&&+t<50000){e.textContent=String(+t+5000)}}});alert('Tokens bumped visually');})();",
+    "blooket-unlock": "javascript:(function(){document.querySelectorAll('[class*=\"lock\"],[class*=\"Lock\"],.locked').forEach(function(e){e.style.display='none';e.classList.remove('locked')});alert('Locked styles cleared (visual)');})();",
+    "chess-block": "javascript:(function(){var o=document.createElement('div');o.id='flare-block';o.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font:600 1.4rem system-ui;text-align:center;padding:2rem';o.innerHTML='Focus mode<br><span style=\"font-weight:400;font-size:.95rem;opacity:.7\">25 min · click to close early</span>';document.body.appendChild(o);var t=setTimeout(function(){o.remove()},25*60*1000);o.onclick=function(){clearTimeout(t);o.remove()};})();",
+    "chess-help": "javascript:(function(){if(document.getElementById('flare-chess'))return;var p=document.createElement('div');p.id='flare-chess';p.style.cssText='position:fixed;top:80px;right:12px;width:220px;background:#12121c;border:1px solid rgba(124,92,255,.4);border-radius:12px;z-index:99999;color:#f0f0f8;font:13px system-ui;box-shadow:0 10px 30px #000';p.innerHTML='<div style=\"padding:8px 10px;background:rgba(124,92,255,.2);font-weight:700;cursor:move\" id=\"fc-hd\">Flare Chess</div><div style=\"padding:10px\"><textarea id=\"fc-n\" rows=\"5\" style=\"width:100%;background:#0d0d16;border:1px solid #333;color:#fff;border-radius:8px;padding:6px\" placeholder=\"notes / moves\"></textarea></div>';document.body.appendChild(p);var d=false,ox,oy;document.getElementById('fc-hd').onmousedown=function(e){d=true;ox=e.clientX-p.offsetLeft;oy=e.clientY-p.offsetTop};document.onmouseup=function(){d=false};document.onmousemove=function(e){if(!d)return;p.style.left=(e.clientX-ox)+'px';p.style.top=(e.clientY-oy)+'px';p.style.right='auto'};})();",
+    "chess-color": "javascript:(function(){var s=document.createElement('style');s.textContent='.board-layout-chessboard .square-light,.light{background:#cfd8ff!important}.board-layout-chessboard .square-dark,.dark{background:#5b6bb5!important}';document.head.appendChild(s);alert('Board colors applied');})();",
+    "www-pad": "javascript:(function(){if(document.getElementById('flare-pad'))return;var p=document.createElement('div');p.id='flare-pad';p.style.cssText='position:fixed;top:60px;left:20px;width:280px;background:#12121c;border:1px solid rgba(124,92,255,.4);border-radius:12px;z-index:99999;color:#f0f0f8;font:13px system-ui';p.innerHTML='<div style=\"padding:8px 10px;background:rgba(124,92,255,.2);font-weight:700;cursor:move\" id=\"fp-hd\">Draft Pad · Flare</div><textarea id=\"fp-t\" rows=\"8\" style=\"width:100%;background:#0d0d16;border:0;color:#fff;padding:10px;resize:vertical\"></textarea>';document.body.appendChild(p);var d=false,ox,oy;document.getElementById('fp-hd').onmousedown=function(e){d=true;ox=e.clientX-p.offsetLeft;oy=e.clientY-p.offsetTop};document.onmouseup=function(){d=false};document.onmousemove=function(e){if(!d)return;p.style.left=(e.clientX-ox)+'px';p.style.top=(e.clientY-oy)+'px'};})();",
+    "www-count": "javascript:(function(){var t=document.querySelector('textarea, [contenteditable=\"true\"]');if(!t){alert('No editor found');return}function c(){var n=(t.value||t.innerText||'').trim().split(/\\s+/).filter(Boolean).length;var e=document.getElementById('flare-wc');if(!e){e=document.createElement('div');e.id='flare-wc';e.style.cssText='position:fixed;bottom:12px;right:12px;background:#12121c;border:1px solid #3dff9a;color:#3dff9a;padding:6px 12px;border-radius:999px;z-index:99999;font:12px system-ui';document.body.appendChild(e)}e.textContent=n+' words'}t.addEventListener('input',c);c();})();",
+    "quizizz-hl": "javascript:(function(){var s=document.createElement('style');s.textContent='.correct,.is-correct,[data-cy*=\"correct\"],.option-correct{outline:3px solid #3dff9a!important;background:rgba(61,255,154,.2)!important}';document.head.appendChild(s);alert('Quizizz HL on');})();",
+    "ixl-hl": "javascript:(function(){var s=document.createElement('style');s.textContent='.correct, .answer-correct, [aria-label*=\"correct\"]{outline:3px solid #3dff9a!important}';document.head.appendChild(s);alert('IXL HL on');})();",
+    "float-full": "javascript:(function(){if(document.getElementById('flare-float'))return;var p=document.createElement('div');p.id='flare-float';p.style.cssText='position:fixed;top:70px;right:14px;width:280px;background:rgba(18,18,28,.98);border:1px solid rgba(124,92,255,.4);border-radius:14px;z-index:2147483646;color:#f0f0f8;font:13px system-ui;box-shadow:0 12px 40px #000';p.innerHTML='<div id=\"ff-hd\" style=\"padding:10px 12px;background:rgba(124,92,255,.2);font-weight:700;cursor:move;display:flex;justify-content:space-between\">Flare Client <span id=\"ff-x\" style=\"cursor:pointer\">✕</span></div><div style=\"padding:10px\"><div style=\"margin-bottom:8px\"><button id=\"ff-hl\" style=\"width:100%;padding:8px;border-radius:8px;border:1px solid #444;background:#1a1a28;color:#fff;cursor:pointer\">Toggle Highlight</button></div><div><button id=\"ff-auto\" style=\"width:100%;padding:8px;border-radius:8px;border:1px solid #444;background:#1a1a28;color:#fff;cursor:pointer\">Toggle Auto</button></div></div>';document.body.appendChild(p);document.getElementById('ff-x').onclick=function(){p.remove()};var d=false,ox,oy;document.getElementById('ff-hd').onmousedown=function(e){d=true;ox=e.clientX-p.offsetLeft;oy=e.clientY-p.offsetTop};document.onmouseup=function(){d=false};document.onmousemove=function(e){if(!d)return;p.style.left=(e.clientX-ox)+'px';p.style.top=(e.clientY-oy)+'px';p.style.right='auto'};var hl=false,au=false;document.getElementById('ff-hl').onclick=function(){hl=!hl;if(hl){var s=document.createElement('style');s.id='ff-s';s.textContent='.correct-answer,[data-correct=\"true\"],.correct{outline:3px solid #3dff9a!important;background:rgba(61,255,154,.2)!important}';document.head.appendChild(s)}else{var x=document.getElementById('ff-s');if(x)x.remove()}};document.getElementById('ff-auto').onclick=function(){au=!au;if(au){window.__ff=setInterval(function(){var c=document.querySelector('[data-correct=\"true\"],.correct-answer,.correct');if(c)c.click()},400)}else{clearInterval(window.__ff)}}})();"
   };
 
-  function toast(m){
-    var t=document.getElementById('toast');
-    t.textContent=m||'Copied!';
-    t.classList.add('on');
-    setTimeout(function(){t.classList.remove('on');},1600);
+  var PLATFORM = {
+    gimkit: { title: "Gimkit", url: "https://www.gimkit.com/join", tools: [
+      { name: "Answer Highlighter", key: "gimkit-hl", desc: "Greens correct answers" },
+      { name: "Auto Answer", key: "gimkit-auto", desc: "Clicks correct when found" },
+      { name: "Energy Bump", key: "gimkit-energy", desc: "Client energy keys visual" }
+    ]},
+    kahoot: { title: "Kahoot", url: "https://kahoot.it", tools: [
+      { name: "Answer Highlighter", key: "kahoot-hl", desc: "Outline correct green" },
+      { name: "Auto Click", key: "kahoot-auto", desc: "Clicks correct answer" },
+      { name: "Fast Mode", key: "kahoot-fast", desc: "Shortens animations" }
+    ]},
+    blooket: { title: "Blooket", url: "https://play.blooket.com", tools: [
+      { name: "Cash Visual", key: "blooket-cash", desc: "Set displayed cash" },
+      { name: "Tokens Visual", key: "blooket-tokens", desc: "Bump tokens on screen" },
+      { name: "Unlock Visual", key: "blooket-unlock", desc: "Clear lock styles" }
+    ]},
+    chess: { title: "Chess", url: "https://www.chess.com", tools: [
+      { name: "Focus Blocker", key: "chess-block", desc: "25 min full-screen black" },
+      { name: "Helper Panel", key: "chess-help", desc: "Floating notes" },
+      { name: "Board Colors", key: "chess-color", desc: "Custom square colors" }
+    ]},
+    www: { title: "WeWillWrite", url: "https://join.wewillwrite.com", tools: [
+      { name: "Draft Pad", key: "www-pad", desc: "Draggable notepad" },
+      { name: "Word Counter", key: "www-count", desc: "Live word count" }
+    ]},
+    quizizz: { title: "Quizizz", url: "https://quizizz.com/join", tools: [
+      { name: "Answer Highlighter", key: "quizizz-hl", desc: "Mark correct options" }
+    ]},
+    ixl: { title: "IXL", url: "https://www.ixl.com", tools: [
+      { name: "Answer Highlighter", key: "ixl-hl", desc: "Outline correct" }
+    ]}
+  };
+
+  var chat = document.getElementById("chat");
+  var welcome = document.getElementById("welcome");
+  var inp = document.getElementById("inp");
+  var toast = document.getElementById("toast");
+  var floatEl = document.getElementById("float");
+  var instructions = localStorage.getItem("flare-inst") || "";
+  var model = localStorage.getItem("flare-model") || "flare-1";
+
+  function toastOn(msg){
+    toast.textContent = msg || "Copied!";
+    toast.classList.add("on");
+    setTimeout(function(){ toast.classList.remove("on"); }, 1600);
   }
-  function copyK(k){
-    var code=S[k];
-    if(!code)return;
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(code).then(function(){toast('Copied: '+k);}).catch(function(){prompt('Copy:',code);});
+
+  function copyKey(k){
+    var t = S[k];
+    if(!t){ toastOn("Missing script"); return; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toastOn("Copied · paste on game tab"); });
     } else {
-      prompt('Copy:',code);
+      var a = document.createElement("textarea");
+      a.value = t; document.body.appendChild(a); a.select();
+      try{ document.execCommand("copy"); toastOn("Copied · paste on game tab"); }catch(e){ toastOn("Copy failed"); }
+      document.body.removeChild(a);
     }
   }
 
-  function show(id){
-    document.querySelectorAll('.view').forEach(function(v){v.style.display='none';});
-    var el=document.getElementById('v-'+id);
-    if(el)el.style.display='block';
-    document.querySelectorAll('.nav-item').forEach(function(n){
-      n.classList.toggle('on', n.getAttribute('data-v')===id);
-    });
-    document.getElementById('sidebar').classList.remove('open');
+  function addMsg(role, html){
+    welcome.style.display = "none";
+    var m = document.createElement("div");
+    m.className = "msg " + role;
+    m.innerHTML = '<div class="av">' + (role === "user" ? "U" : "F") + '</div><div class="bubble">' + html + '</div>';
+    chat.appendChild(m);
+    chat.scrollTop = chat.scrollHeight;
   }
 
-  document.querySelectorAll('.nav-item').forEach(function(n){
-    n.addEventListener('click',function(){show(n.getAttribute('data-v'));});
-  });
-  document.querySelectorAll('[data-v]').forEach(function(el){
-    if(el.classList.contains('nav-item'))return;
-    el.addEventListener('click',function(e){
-      var v=el.getAttribute('data-v');
-      if(v){e.preventDefault();show(v);}
+  function platformReply(key){
+    var p = PLATFORM[key];
+    if(!p) return;
+    var html = "<b>" + p.title + "</b> tools · scripts from GitHub repo<br>";
+    html += '<div class="act"><a class="btn p" href="' + p.url + '" target="_blank" rel="noopener">Open ' + p.title + ' →</a></div>';
+    p.tools.forEach(function(t){
+      html += '<div style="margin-top:.55rem;padding:.55rem .7rem;background:#0d0d16;border-radius:10px;border:1px solid rgba(124,92,255,.2)"><b>' + t.name + '</b><br><span style="color:#8a8aa0;font-size:.78rem">' + t.desc + '</span><div class="act"><button class="btn c" data-copy="' + t.key + '">Copy script</button></div></div>';
     });
-  });
-  document.querySelectorAll('[data-go]').forEach(function(el){
-    el.addEventListener('click',function(){
-      var v=el.getAttribute('data-go');
-      setTimeout(function(){show(v);},200);
+    html += '<div style="margin-top:.7rem;font-size:.78rem;color:#8a8aa0">1) Open site in new tab · 2) Copy script · 3) Paste into that tab’s address bar → Enter</div>';
+    addMsg("ai", html);
+  }
+
+  function howReply(){
+    addMsg("ai",
+      "<b>How to use on Chromebook</b><br>" +
+      "1. Open this page with the <a href=\"https://htmlpreview.github.io/?https://raw.githubusercontent.com/Unable066/flarehack-hub/main/index.html\" target=\"_blank\" rel=\"noopener\">htmlpreview link</a> (raw GitHub shows source only).<br>" +
+      "2. Click a platform in the sidebar or ask me (e.g. “gimkit”). Site opens in a new tab.<br>" +
+      "3. Hit <b>Copy script</b> → paste into the <b>game</b> tab address bar → Enter.<br>" +
+      "4. No F12 / no console needed. If javascript: is blocked by policy, next step is a Cloudflare Worker proxy.<br>" +
+      "Repo: <a href=\"https://github.com/Unable066/flarehack-hub\" target=\"_blank\" rel=\"noopener\">Unable066/flarehack-hub</a>"
+    );
+  }
+
+  function scriptsReply(){
+    var html = "<b>All scripts</b> (GitHub-hosted in this file)<br>";
+    Object.keys(S).forEach(function(k){
+      html += '<div style="margin-top:.4rem"><button class="btn c" data-copy="' + k + '">Copy · ' + k + '</button></div>';
     });
+    addMsg("ai", html);
+  }
+
+  function reply(text){
+    var q = (text || "").toLowerCase().trim();
+    if(!q) return;
+    addMsg("user", text.replace(/</g,"&lt;"));
+    if(/gimkit|gim kit/.test(q)){ platformReply("gimkit"); return; }
+    if(/kahoot/.test(q)){ platformReply("kahoot"); return; }
+    if(/blooket/.test(q)){ platformReply("blooket"); return; }
+    if(/chess|blocker|lichess/.test(q)){ platformReply("chess"); return; }
+    if(/wewill|we will write|www/.test(q)){ platformReply("www"); return; }
+    if(/quizizz|quiz/.test(q)){ platformReply("quizizz"); return; }
+    if(/ixl/.test(q)){ platformReply("ixl"); return; }
+    if(/float|panel|client|launch/.test(q)){
+      floatEl.classList.add("on");
+      addMsg("ai", "Floating Flare Client is open (top-right). You can also copy the full inject for a game tab: <div class=\"act\"><button class=\"btn c\" data-copy=\"float-full\">Copy Full Client</button></div>");
+      return;
+    }
+    if(/how|chromebook|help|use this|open/.test(q)){ howReply(); return; }
+    if(/script|bookmark|all hacks/.test(q)){ scriptsReply(); return; }
+    if(/hello|hi |hey|yo /.test(q)){
+      addMsg("ai", "Yo. Flare AI online. Ask for <b>Gimkit</b>, <b>Kahoot</b>, <b>Blooket</b>, <b>Chess</b>, <b>WeWillWrite</b>, <b>Quizizz</b>, or say <b>launch floating client</b>.");
+      return;
+    }
+    addMsg("ai", "Got it. Try: <b>gimkit</b>, <b>kahoot</b>, <b>chess blocker</b>, <b>floating client</b>, or <b>how to use</b>. Custom instructions: " + (instructions ? instructions.slice(0,80) + (instructions.length>80?"…":"") : "(none set — use ⚙)"));
+  }
+
+  function send(){
+    var t = inp.value.trim();
+    if(!t) return;
+    inp.value = "";
+    inp.style.height = "auto";
+    reply(t);
+  }
+  document.getElementById("sendBtn").onclick = send;
+  inp.addEventListener("keydown", function(e){
+    if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); send(); }
   });
-  document.getElementById('menuBtn').onclick=function(){
-    document.getElementById('sidebar').classList.toggle('open');
-  };
-  document.getElementById('goClient').onclick=function(){show('client');};
-  document.querySelectorAll('[data-k]').forEach(function(b){
-    b.addEventListener('click',function(){copyK(b.getAttribute('data-k'));});
+  inp.addEventListener("input", function(){
+    inp.style.height = "auto";
+    inp.style.height = Math.min(inp.scrollHeight, 120) + "px";
   });
 
-  document.getElementById('launchFloat').onclick=function(){
-    document.getElementById('float').classList.add('on');
+  document.querySelectorAll(".chip").forEach(function(c){
+    c.onclick = function(){ reply(c.getAttribute("data-q")); };
+  });
+
+  document.querySelectorAll(".nav").forEach(function(n){
+    n.onclick = function(){
+      document.querySelectorAll(".nav").forEach(function(x){ x.classList.remove("on"); });
+      n.classList.add("on");
+      var a = n.getAttribute("data-act");
+      if(a === "home"){ chat.scrollTop = 0; return; }
+      if(a === "float"){ floatEl.classList.add("on"); reply("launch floating client"); return; }
+      if(a === "scripts"){ reply("all scripts"); return; }
+      if(a === "how"){ reply("how to use"); return; }
+      if(PLATFORM[a]){ platformReply(a); }
+    };
+  });
+
+  document.getElementById("newChat").onclick = function(){
+    chat.innerHTML = "";
+    chat.appendChild(welcome);
+    welcome.style.display = "block";
   };
-  document.getElementById('floatClose').onclick=function(){
-    document.getElementById('float').classList.remove('on');
-  };
+
+  document.body.addEventListener("click", function(e){
+    var t = e.target.closest("[data-copy]");
+    if(t){ copyKey(t.getAttribute("data-copy")); }
+  });
+
   (function(){
-    var panel=document.getElementById('float');
-    var hd=document.getElementById('floatDrag');
-    var drag=false,ox=0,oy=0;
-    hd.onmousedown=function(e){drag=true;ox=e.clientX-panel.offsetLeft;oy=e.clientY-panel.offsetTop;};
-    document.onmouseup=function(){drag=false;};
-    document.onmousemove=function(e){
-      if(!drag)return;
-      panel.style.left=(e.clientX-ox)+'px';
-      panel.style.top=(e.clientY-oy)+'px';
-      panel.style.right='auto';
+    var hd = document.getElementById("floatDrag"), d=false, ox, oy;
+    hd.onmousedown = function(e){ d=true; ox=e.clientX-floatEl.offsetLeft; oy=e.clientY-floatEl.offsetTop; };
+    document.onmouseup = function(){ d=false; };
+    document.onmousemove = function(e){
+      if(!d) return;
+      floatEl.style.left = (e.clientX-ox)+"px";
+      floatEl.style.top = (e.clientY-oy)+"px";
+      floatEl.style.right = "auto";
     };
   })();
-  document.querySelectorAll('.tog').forEach(function(t){
-    t.addEventListener('click',function(){t.classList.toggle('on');});
+  document.getElementById("floatClose").onclick = function(){ floatEl.classList.remove("on"); };
+
+  ["t-hl","t-auto","t-log"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.onclick = function(){ el.classList.toggle("on"); };
   });
-  document.getElementById('btnFocus').onclick=function(){
-    var o=document.createElement('div');
-    o.style.cssText='position:fixed;inset:0;background:#000;z-index:99999;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem';
-    o.textContent='Focus — click to exit';
-    o.onclick=function(){o.remove();};
-    document.body.appendChild(o);
+  document.getElementById("btnFocus").onclick = function(){
+    copyKey("chess-block");
   };
 
-  var bm=document.getElementById('bmList');
-  Object.keys(S).forEach(function(k){
-    var row=document.createElement('div');
-    row.className='feat';
-    row.innerHTML='<div class="ib">🔖</div><div class="info"><div class="nm">'+k+'</div><div class="ds">bookmarklet</div></div>';
-    var btn=document.createElement('button');
-    btn.className='btn c';
-    btn.textContent='Copy';
-    btn.onclick=function(){copyK(k);};
-    row.appendChild(btn);
-    bm.appendChild(row);
-  });
-  document.getElementById('floatCode').textContent=S['float-full'].slice(0,260)+'…';
+  document.getElementById("modelBtn").onclick = function(){
+    document.getElementById("modelSel").value = model;
+    document.getElementById("modelModal").classList.add("on");
+  };
+  document.getElementById("modelClose").onclick = function(){ document.getElementById("modelModal").classList.remove("on"); };
+  document.getElementById("modelSave").onclick = function(){
+    model = document.getElementById("modelSel").value;
+    localStorage.setItem("flare-model", model);
+    document.getElementById("modelBtn").textContent = "✦ " + (model === "flare-1" ? "Flare-1" : model);
+    document.getElementById("modelModal").classList.remove("on");
+    toastOn("Model saved");
+  };
+  document.getElementById("instBtn").onclick = function(){
+    document.getElementById("instText").value = instructions;
+    document.getElementById("instModal").classList.add("on");
+  };
+  document.getElementById("instClose").onclick = function(){ document.getElementById("instModal").classList.remove("on"); };
+  document.getElementById("instSave").onclick = function(){
+    instructions = document.getElementById("instText").value;
+    localStorage.setItem("flare-inst", instructions);
+    document.getElementById("instModal").classList.remove("on");
+    toastOn("Instructions saved");
+  };
+
+  document.getElementById("screenBtn").onclick = function(){
+    this.classList.toggle("on");
+    document.getElementById("liveBadge").classList.toggle("on", this.classList.contains("on"));
+    if(this.classList.contains("on")){
+      addMsg("ai", "Screen live is on (visual). I can reference what’s on this page. Share a Chrome tab of the game if your browser allows, then ask for a tool.");
+    }
+  };
+  document.getElementById("micBtn").onclick = function(){
+    this.classList.toggle("on");
+    toastOn(this.classList.contains("on") ? "Mic on (UI only)" : "Mic off");
+  };
+
+  document.getElementById("menuBtn").onclick = function(){
+    document.getElementById("side").classList.toggle("open");
+  };
+
+  document.getElementById("modelBtn").textContent = "✦ " + (model === "flare-1" ? "Flare-1" : model);
 })();
 </script>
 </body>
