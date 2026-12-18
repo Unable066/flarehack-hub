@@ -2,116 +2,147 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0a0a12" />
-  <title>FlareHack Hub · olliE bench</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07070d" />
+  <meta name="description" content="FlareHack Hub — Kahoot, Gimkit, WeWillWrite, Chess blocker + more. Bookmarklets ready." />
+  <title>FlareHack Hub</title>
   <style>
     :root {
       --bg: #07070d;
       --card: #12121c;
-      --card2: #1a1a28;
+      --card2: #161622;
       --accent: #00f0ff;
       --accent2: #ff2d95;
       --accent3: #b8ff3c;
-      --text: #e8e8f0;
-      --muted: #8a8aa0;
-      --border: rgba(0, 240, 255, 0.25);
-      --glow: 0 0 20px rgba(0, 240, 255, 0.35);
+      --text: #eef0f8;
+      --muted: #8b8ba3;
+      --border: rgba(0, 240, 255, 0.22);
+      --glow: 0 0 24px rgba(0, 240, 255, 0.28);
+      --radius: 14px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       background: var(--bg);
       color: var(--text);
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       min-height: 100vh;
-      line-height: 1.5;
-      overflow-x: hidden;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(0, 240, 255, 0.12), transparent),
-        radial-gradient(ellipse 60% 40% at 90% 10%, rgba(255, 45, 149, 0.1), transparent),
-        radial-gradient(ellipse 50% 30% at 50% 100%, rgba(184, 255, 60, 0.06), transparent);
+        radial-gradient(ellipse 90% 55% at 15% -15%, rgba(0, 240, 255, 0.11), transparent 55%),
+        radial-gradient(ellipse 70% 45% at 95% 5%, rgba(255, 45, 149, 0.09), transparent 50%),
+        radial-gradient(ellipse 50% 35% at 50% 105%, rgba(184, 255, 60, 0.05), transparent);
       pointer-events: none;
       z-index: 0;
     }
-    .wrap { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
-    header {
-      text-align: center;
-      margin-bottom: 2.5rem;
-      padding-top: 1rem;
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.5rem 1.1rem 3.5rem;
     }
-    .badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      letter-spacing: 0.12em;
+    .howto {
+      background: linear-gradient(145deg, rgba(0, 240, 255, 0.08), rgba(255, 45, 149, 0.06));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+    .howto h2 {
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--accent);
-      border: 1px solid var(--border);
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      margin-bottom: 0.75rem;
-      background: rgba(0, 240, 255, 0.06);
+      margin-bottom: 0.65rem;
     }
-    h1 {
-      font-size: clamp(1.8rem, 5vw, 2.8rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      background: linear-gradient(135deg, #fff 20%, var(--accent) 50%, var(--accent2));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      margin-bottom: 0.4rem;
+    .howto ol {
+      padding-left: 1.2rem;
+      color: var(--text);
+      font-size: 0.9rem;
     }
-    .sub {
-      color: var(--muted);
-      font-size: 0.95rem;
-      max-width: 520px;
-      margin: 0 auto 1.25rem;
+    .howto li { margin-bottom: 0.35rem; }
+    .howto a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(0, 240, 255, 0.4);
     }
-    .deploy {
+    .howto .links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      justify-content: center;
-      margin-top: 1rem;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
     }
-    .deploy a, .deploy button {
-      background: var(--card);
+    .howto .links a, .howto .links button {
+      background: rgba(0, 240, 255, 0.1);
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.45rem 0.9rem;
+      color: var(--accent);
+      padding: 0.4rem 0.85rem;
       border-radius: 8px;
       font-size: 0.8rem;
+      font-weight: 600;
       text-decoration: none;
       cursor: pointer;
       transition: 0.15s;
     }
-    .deploy a:hover, .deploy button:hover {
-      border-color: var(--accent);
+    .howto .links a:hover, .howto .links button:hover {
+      background: rgba(0, 240, 255, 0.2);
       box-shadow: var(--glow);
+    }
+    header {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.7rem;
+      background: rgba(0, 240, 255, 0.06);
+    }
+    h1 {
+      font-size: clamp(1.85rem, 5.5vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(125deg, #fff 15%, var(--accent) 48%, var(--accent2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.35rem;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 480px;
+      margin: 0 auto;
     }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 1.1rem;
-      margin-top: 1.5rem;
+      gap: 1rem;
     }
     .card {
-      background: linear-gradient(160deg, var(--card) 0%, var(--card2) 100%);
+      background: linear-gradient(165deg, var(--card) 0%, var(--card2) 100%);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.25rem;
+      border-radius: var(--radius);
+      padding: 1.2rem;
       position: relative;
       overflow: hidden;
-      transition: 0.2s;
+      transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s;
     }
     .card:hover {
-      border-color: rgba(0, 240, 255, 0.55);
+      border-color: rgba(0, 240, 255, 0.5);
       box-shadow: var(--glow);
       transform: translateY(-2px);
     }
@@ -121,40 +152,42 @@
       top: 0; left: 0; right: 0;
       height: 2px;
       background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
-      opacity: 0.7;
+      opacity: 0.75;
     }
     .card h2 {
-      font-size: 1.15rem;
-      margin-bottom: 0.35rem;
+      font-size: 1.12rem;
+      margin-bottom: 0.3rem;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
+      flex-wrap: wrap;
     }
-    .card .tag {
-      font-size: 0.65rem;
+    .tag {
+      font-size: 0.62rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       color: var(--accent3);
       background: rgba(184, 255, 60, 0.1);
-      padding: 0.15rem 0.45rem;
+      padding: 0.14rem 0.42rem;
       border-radius: 4px;
+      font-weight: 600;
     }
     .card p {
       color: var(--muted);
-      font-size: 0.85rem;
-      margin-bottom: 0.9rem;
+      font-size: 0.84rem;
+      margin-bottom: 0.85rem;
     }
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 0.4rem;
     }
     .btn {
-      background: rgba(0, 240, 255, 0.12);
+      background: rgba(0, 240, 255, 0.11);
       border: 1px solid var(--border);
       color: var(--accent);
-      padding: 0.4rem 0.75rem;
-      border-radius: 7px;
+      padding: 0.42rem 0.78rem;
+      border-radius: 8px;
       font-size: 0.78rem;
       cursor: pointer;
       font-weight: 600;
@@ -162,54 +195,52 @@
     }
     .btn:hover {
       background: rgba(0, 240, 255, 0.22);
-      box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.28);
     }
     .btn.pink {
       color: var(--accent2);
-      background: rgba(255, 45, 149, 0.12);
-      border-color: rgba(255, 45, 149, 0.35);
+      background: rgba(255, 45, 149, 0.11);
+      border-color: rgba(255, 45, 149, 0.32);
     }
-    .btn.pink:hover {
-      background: rgba(255, 45, 149, 0.22);
-    }
+    .btn.pink:hover { background: rgba(255, 45, 149, 0.22); }
     .btn.green {
       color: var(--accent3);
-      background: rgba(184, 255, 60, 0.1);
-      border-color: rgba(184, 255, 60, 0.3);
+      background: rgba(184, 255, 60, 0.09);
+      border-color: rgba(184, 255, 60, 0.28);
     }
+    .btn.green:hover { background: rgba(184, 255, 60, 0.18); }
     details {
-      margin-top: 0.85rem;
+      margin-top: 0.8rem;
       border-top: 1px solid rgba(255,255,255,0.06);
-      padding-top: 0.7rem;
+      padding-top: 0.65rem;
     }
     details summary {
       cursor: pointer;
       font-size: 0.8rem;
       color: var(--muted);
       user-select: none;
+      list-style: none;
     }
-    details[open] summary { color: var(--accent); margin-bottom: 0.5rem; }
-    pre, .codebox {
-      background: #0a0a12;
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 8px;
-      padding: 0.7rem;
-      font-size: 0.72rem;
-      overflow-x: auto;
-      color: #c8d0e0;
-      max-height: 180px;
-      white-space: pre-wrap;
-      word-break: break-all;
-    }
+    details summary::-webkit-details-marker { display: none; }
+    details summary::before { content: "▸ "; color: var(--accent); }
+    details[open] summary { color: var(--accent); margin-bottom: 0.45rem; }
+    details[open] summary::before { content: "▾ "; }
     .note {
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       color: var(--muted);
-      margin-top: 0.6rem;
+      margin-top: 0.5rem;
     }
+    .steps {
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding-left: 1.1rem;
+      margin-top: 0.35rem;
+    }
+    .steps li { margin-bottom: 0.25rem; }
     footer {
       text-align: center;
-      margin-top: 3rem;
-      padding-top: 1.5rem;
+      margin-top: 2.75rem;
+      padding-top: 1.35rem;
       border-top: 1px solid rgba(255,255,255,0.06);
       color: var(--muted);
       font-size: 0.8rem;
@@ -217,133 +248,158 @@
     footer a { color: var(--accent); text-decoration: none; }
     .toast {
       position: fixed;
-      bottom: 1.5rem;
+      bottom: 1.4rem;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
+      transform: translateX(-50%) translateY(18px);
       background: #12121c;
       border: 1px solid var(--accent);
       color: var(--accent);
-      padding: 0.55rem 1.1rem;
-      border-radius: 8px;
+      padding: 0.55rem 1.15rem;
+      border-radius: 9px;
       font-size: 0.85rem;
+      font-weight: 600;
       opacity: 0;
       pointer-events: none;
-      transition: 0.25s;
-      z-index: 50;
+      transition: 0.22s;
+      z-index: 100;
       box-shadow: var(--glow);
     }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    @media (max-width: 480px) {
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    @media (max-width: 520px) {
       .grid { grid-template-columns: 1fr; }
+      .wrap { padding: 1.1rem 0.9rem 3rem; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
+
+    <section class="howto" id="open">
+      <h2>↗ How to open this page</h2>
+      <ol>
+        <li><b>On GitHub:</b> go to the repo → click <code>index.html</code> → click the <b>Raw</b> button (top right of the file view). That opens the live page in your browser.</li>
+        <li><b>Or use the raw link directly:</b> paste this into your address bar and hit enter.</li>
+        <li><b>Best long-term:</b> connect this repo to <b>Cloudflare Pages</b> so you get a permanent <code>*.pages.dev</code> link that never needs the raw URL.</li>
+      </ol>
+      <div class="links">
+        <a href="https://github.com/Unable066/flarehack-hub" target="_blank" rel="noopener">Open Repo</a>
+        <a href="https://raw.githubusercontent.com/Unable066/flarehack-hub/main/index.html" target="_blank" rel="noopener">Open Raw (live page)</a>
+        <a href="https://pages.cloudflare.com" target="_blank" rel="noopener">Cloudflare Pages</a>
+        <button type="button" onclick="copyRawLink()">Copy raw link</button>
+      </div>
+    </section>
+
     <header>
       <div class="badge">Cloudflare Pages · GitHub ready</div>
       <h1>FlareHack Hub</h1>
-      <p class="sub">Bookmarklets + console tools for Kahoot, Gimkit, WeWillWrite, chess.com, and the rest of the classroom stack. Drop this file on GitHub → Cloudflare Pages and it stays live.</p>
-      <div class="deploy">
-        <a href="https://pages.cloudflare.com" target="_blank" rel="noopener">Cloudflare Pages</a>
-        <a href="https://github.com/Unable066/flarehack-hub" target="_blank" rel="noopener">This Repo</a>
-        <button onclick="copyDeploy()">Copy deploy steps</button>
-      </div>
+      <p class="sub">Bookmarklets for Kahoot, Gimkit, WeWillWrite, chess.com and more. Copy → bookmark → click on the target site.</p>
     </header>
 
     <div class="grid">
+
       <article class="card">
         <h2>Kahoot <span class="tag">answer</span></h2>
-        <p>Highlight correct answers or auto-click with delay. Runs as bookmarklet on kahoot.it / play.kahoot.it.</p>
+        <p>Highlight the correct answer or auto-click it. Works on kahoot.it and play.kahoot.it.</p>
         <div class="actions">
           <button class="btn" onclick="copyKahootHighlight()">Copy Highlight</button>
           <button class="btn pink" onclick="copyKahootAuto()">Copy Auto-Click</button>
         </div>
         <details>
-          <summary>How to install</summary>
-          <ol style="font-size:0.8rem;color:var(--muted);padding-left:1.1rem;margin-top:0.4rem">
-            <li>Show bookmarks bar (Ctrl+Shift+B)</li>
-            <li>Right-click → Add page → Name: “KH”</li>
-            <li>Paste the javascript:… code into the URL field</li>
-            <li>Join game → click the bookmark</li>
+          <summary>Install as bookmarklet</summary>
+          <ol class="steps">
+            <li>Show bookmarks bar: <code>Ctrl+Shift+B</code> (Windows) or <code>Cmd+Shift+B</code> (Mac)</li>
+            <li>Right-click the bar → <b>Add page</b></li>
+            <li>Name it anything (e.g. KH)</li>
+            <li>Paste the copied <code>javascript:…</code> code into the URL field → Save</li>
+            <li>Join a Kahoot → click the bookmark</li>
           </ol>
-          <p class="note">Highlight is safer. Auto-click can misfire on multi-select.</p>
+          <p class="note">Highlight is safer. Auto-click can miss on multi-select questions.</p>
         </details>
       </article>
 
       <article class="card">
-        <h2>Gimkit <span class="tag">saver + auto</span></h2>
-        <p>Answer memory + optional auto-answer for classic / team modes. Paste before joining or use as bookmarklet.</p>
+        <h2>Gimkit <span class="tag">saver</span></h2>
+        <p>Keeps answers in memory and gives you a dump button. Paste in console or turn into a bookmarklet.</p>
         <div class="actions">
           <button class="btn" onclick="copyGimkitSaver()">Copy Saver</button>
-          <button class="btn green" onclick="window.open('https://github.com/TheLazySquid/GimkitCheat','_blank')">GitHub source</button>
+          <button class="btn green" onclick="window.open('https://github.com/TheLazySquid/GimkitCheat','_blank')">Full GitHub scripts</button>
         </div>
         <details>
-          <summary>Usage</summary>
-          <p class="note">Open join page → F12 console → paste → join. Or turn the long script into a bookmarklet (Chrome only, length limit).</p>
+          <summary>How to run</summary>
+          <ol class="steps">
+            <li>Go to the Gimkit join page (do not join yet)</li>
+            <li>Open console: <code>F12</code> or <code>Ctrl+Shift+J</code></li>
+            <li>Paste the script → Enter</li>
+            <li>Join the game. Use the floating Dump button anytime.</li>
+          </ol>
         </details>
       </article>
 
       <article class="card">
         <h2>Chess.com <span class="tag">blocker + helper</span></h2>
-        <p>Focus blocker (hides board during class) + lightweight move-helper panel that works on any chess site via overlay.</p>
+        <p>Full-screen study-mode blocker for class, plus a floating helper panel that works on any chess site.</p>
         <div class="actions">
           <button class="btn pink" onclick="copyChessBlocker()">Copy Blocker</button>
           <button class="btn" onclick="copyChessHelper()">Copy Helper</button>
         </div>
         <details>
-          <summary>What each does</summary>
-          <p class="note"><b>Blocker</b> — full-screen study-mode overlay. <b>Helper</b> — floating panel + eval bar stub (hook Stockfish WASM for live).</p>
+          <summary>What they do</summary>
+          <p class="note"><b>Blocker</b> — covers the board with a “study mode” overlay (5-second unlock). <b>Helper</b> — floating panel + simple eval bar. Hook Stockfish WASM later for real analysis.</p>
         </details>
       </article>
 
       <article class="card">
         <h2>WeWillWrite <span class="tag">writer</span></h2>
-        <p>Timed writing rounds. Injects a quick-text helper + character counter so you can paste polished drafts under the clock.</p>
+        <p>Floating draft pad with character count. Write offline, then paste into the real box before the timer ends.</p>
         <div class="actions">
           <button class="btn" onclick="copyWeWill()">Copy Helper</button>
         </div>
         <details>
-          <summary>Notes</summary>
-          <p class="note">join.wewillwrite.com — floating pad; copy into the real text area before time ends.</p>
+          <summary>Usage</summary>
+          <p class="note">Open join.wewillwrite.com → run the bookmarklet → type in the pad → Copy → paste into the game text area.</p>
         </details>
       </article>
 
       <article class="card">
         <h2>More platforms <span class="tag">blooket · quizizz</span></h2>
-        <p>Same pattern works on most live quiz sites. Drop more bookmarklets here as you cook them.</p>
+        <p>Same idea works on most live quiz sites. Starters included; full scripts change often.</p>
         <div class="actions">
-          <button class="btn green" onclick="copyBlooket()">Blooket starter</button>
-          <button class="btn" onclick="copyQuizizz()">Quizizz starter</button>
+          <button class="btn green" onclick="copyBlooket()">Blooket note</button>
+          <button class="btn" onclick="copyQuizizz()">Quizizz note</button>
         </div>
         <details>
           <summary>Pattern</summary>
-          <p class="note">Answers live in React state or network response. Walk the fiber or intercept fetch.</p>
+          <p class="note">Answers usually live in React state or the network response before the UI paints. Walk the fiber tree or intercept fetch — same shape every time.</p>
         </details>
       </article>
 
       <article class="card">
-        <h2>Ship it <span class="tag">flare + github</span></h2>
-        <p>One HTML file. Already pushed to this repo. Connect Cloudflare Pages and it stays live.</p>
+        <h2>Make it permanent <span class="tag">flare</span></h2>
+        <p>Connect this repo to Cloudflare Pages once. You get a free <code>*.pages.dev</code> URL that always works.</p>
         <div class="actions">
-          <button class="btn" onclick="copyDeploy()">Copy steps</button>
+          <button class="btn" onclick="copyDeploy()">Copy deploy steps</button>
+          <a class="btn green" href="https://pages.cloudflare.com" target="_blank" rel="noopener" style="text-decoration:none">Open Cloudflare</a>
         </div>
         <details open>
           <summary>Exact steps</summary>
-          <pre>1. Repo: https://github.com/Unable066/flarehack-hub
-2. Cloudflare Dashboard → Pages → Create project → Connect to Git
-3. Select Unable066/flarehack-hub
-4. Build command: (leave blank)
-   Output directory: /
-5. Deploy → get *.pages.dev link
-6. Optional: custom domain</pre>
+          <ol class="steps">
+            <li>Cloudflare Dashboard → <b>Pages</b> → Create project</li>
+            <li>Connect to Git → choose <code>Unable066/flarehack-hub</code></li>
+            <li>Build command: leave empty</li>
+            <li>Output directory: <code>/</code></li>
+            <li>Deploy. Optional: add a custom domain later</li>
+          </ol>
         </details>
       </article>
     </div>
 
     <footer>
-      FlareHack Hub · built on the bench · 
-      <a href="https://discord.gg/ojailbreaks" target="_blank" rel="noopener">@oll.fx</a>
+      FlareHack Hub · 
+      <a href="https://github.com/Unable066/flarehack-hub" target="_blank" rel="noopener">github.com/Unable066/flarehack-hub</a>
+      · <a href="https://discord.gg/ojailbreaks" target="_blank" rel="noopener">@oll.fx</a>
     </footer>
   </div>
 
@@ -354,7 +410,7 @@
       const t = document.getElementById('toast');
       t.textContent = msg || 'copied';
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 1600);
+      setTimeout(() => t.classList.remove('show'), 1500);
     }
     function copy(text) {
       navigator.clipboard.writeText(text).then(() => toast('copied')).catch(() => {
@@ -368,49 +424,44 @@
       });
     }
 
+    function copyRawLink() {
+      copy('https://raw.githubusercontent.com/Unable066/flarehack-hub/main/index.html');
+    }
+
     function copyKahootHighlight() {
-      const code = `javascript:(function(){const s=document.createElement('style');s.textContent='[data-functional-selector^="answer-"]{transition:box-shadow .2s}';document.head.appendChild(s);const mark=()=>{document.querySelectorAll('[data-functional-selector^="answer-"]').forEach(el=>{const correct=el.querySelector('[data-functional-selector="correct-icon"]')||(el.getAttribute('aria-label')||'').includes('Correct');if(correct){el.style.boxShadow='0 0 0 4px #00ff88,0 0 18px #00ff88';el.style.outline='3px solid #00ff88'}}})};const obs=new MutationObserver(mark);obs.observe(document.body,{childList:true,subtree:true});mark();alert('Kahoot highlight armed');})();`;
-      copy(code);
+      copy(`javascript:(function(){const s=document.createElement('style');s.textContent='[data-functional-selector^="answer-"]{transition:box-shadow .2s}';document.head.appendChild(s);const mark=()=>{document.querySelectorAll('[data-functional-selector^="answer-"]').forEach(el=>{const correct=el.querySelector('[data-functional-selector="correct-icon"]')||(el.getAttribute('aria-label')||'').includes('Correct');if(correct){el.style.boxShadow='0 0 0 4px #00ff88,0 0 18px #00ff88';el.style.outline='3px solid #00ff88'}}})};new MutationObserver(mark).observe(document.body,{childList:true,subtree:true});mark();alert('Kahoot highlight armed');})();`);
     }
 
     function copyKahootAuto() {
-      const code = `javascript:(function(){const delay=800;const tick=()=>{const btns=[...document.querySelectorAll('[data-functional-selector^="answer-"]')];const correct=btns.find(b=>b.querySelector('[data-functional-selector="correct-icon"]')||(b.getAttribute('aria-label')||'').toLowerCase().includes('correct'));if(correct){setTimeout(()=>correct.click(),delay)}};const obs=new MutationObserver(tick);obs.observe(document.body,{childList:true,subtree:true});tick();alert('Kahoot auto-click armed ('+delay+'ms)');})();`;
-      copy(code);
+      copy(`javascript:(function(){const delay=800;const tick=()=>{const btns=[...document.querySelectorAll('[data-functional-selector^="answer-"]')];const correct=btns.find(b=>b.querySelector('[data-functional-selector="correct-icon"]')||(b.getAttribute('aria-label')||'').toLowerCase().includes('correct'));if(correct)setTimeout(()=>correct.click(),delay)};new MutationObserver(tick).observe(document.body,{childList:true,subtree:true});tick();alert('Kahoot auto-click armed ('+delay+'ms)');})();`);
     }
 
     function copyGimkitSaver() {
-      const code = `javascript:(function(){if(window.__gk){alert('already running');return}window.__gk={store:{}};const panel=document.createElement('div');panel.style.cssText='position:fixed;bottom:12px;right:12px;z-index:99999;background:#111;color:#0ff;padding:10px 14px;border-radius:10px;font:12px monospace;border:1px solid #0ff;max-width:260px';panel.innerHTML='<b>Gimkit Saver</b><br><small>answers in memory</small><br><button id="gk-dump" style="margin-top:6px">Dump</button>';document.body.appendChild(panel);document.getElementById('gk-dump').onclick=()=>{console.table(window.__gk.store);alert(JSON.stringify(window.__gk.store,null,2).slice(0,1500))};alert('Gimkit saver online');})();`;
-      copy(code);
+      copy(`javascript:(function(){if(window.__gk){alert('already running');return}window.__gk={store:{}};const panel=document.createElement('div');panel.style.cssText='position:fixed;bottom:12px;right:12px;z-index:99999;background:#111;color:#0ff;padding:10px 14px;border-radius:10px;font:12px monospace;border:1px solid #0ff;max-width:260px';panel.innerHTML='<b>Gimkit Saver</b><br><small>answers in memory</small><br><button id="gk-dump" style="margin-top:6px">Dump</button>';document.body.appendChild(panel);document.getElementById('gk-dump').onclick=()=>{console.table(window.__gk.store);alert(JSON.stringify(window.__gk.store,null,2).slice(0,1500))};alert('Gimkit saver online');})();`);
     }
 
     function copyChessBlocker() {
-      const code = `javascript:(function(){const host=location.hostname;if(!/chess\\.com|lichess\\.org|chess24/.test(host)){alert('Not a chess site');return}const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#0a0a12;color:#0ff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:18px system-ui;text-align:center;padding:2rem';o.innerHTML='<div style="font-size:3rem;margin-bottom:1rem">♟</div><b>Chess blocked</b><br><span style="opacity:.7;font-size:14px;margin-top:8px">Study mode active</span><br><button id="cb-go" style="margin-top:1.5rem;padding:10px 20px;background:#0ff;color:#000;border:0;border-radius:8px;font-weight:700;cursor:pointer">Release (5s)</button>';document.documentElement.appendChild(o);let t=5;const btn=document.getElementById('cb-go');const iv=setInterval(()=>{t--;btn.textContent='Release ('+t+'s)';if(t<=0){clearInterval(iv);btn.textContent='Release';btn.onclick=()=>o.remove()}},1000);})();`;
-      copy(code);
+      copy(`javascript:(function(){const host=location.hostname;if(!/chess\\.com|lichess\\.org|chess24/.test(host)){alert('Not a chess site');return}const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#0a0a12;color:#0ff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:18px system-ui;text-align:center;padding:2rem';o.innerHTML='<div style="font-size:3rem;margin-bottom:1rem">♟</div><b>Chess blocked</b><br><span style="opacity:.7;font-size:14px;margin-top:8px">Study mode active</span><br><button id="cb-go" style="margin-top:1.5rem;padding:10px 20px;background:#0ff;color:#000;border:0;border-radius:8px;font-weight:700;cursor:pointer">Release (5s)</button>';document.documentElement.appendChild(o);let t=5;const btn=document.getElementById('cb-go');const iv=setInterval(()=>{t--;btn.textContent='Release ('+t+'s)';if(t<=0){clearInterval(iv);btn.textContent='Release';btn.onclick=()=>o.remove()}},1000);})();`);
     }
 
     function copyChessHelper() {
-      const code = `javascript:(function(){if(document.getElementById('ch-helper'))return;const p=document.createElement('div');p.id='ch-helper';p.style.cssText='position:fixed;top:80px;right:16px;z-index:99999;width:220px;background:#12121c;border:1px solid #00f0ff;border-radius:12px;padding:12px;color:#e8e8f0;font:13px system-ui;box-shadow:0 0 20px rgba(0,240,255,.3)';p.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="color:#0ff">Chess Helper</b><span id="ch-x" style="cursor:pointer;opacity:.6">✕</span></div><div style="font-size:11px;opacity:.7;margin-bottom:8px">Paste FEN or use on any chess board</div><input id="ch-fen" placeholder="FEN..." style="width:100%;background:#0a0a12;border:1px solid #333;color:#fff;padding:6px;border-radius:6px;margin-bottom:8px"><button id="ch-eval" style="width:100%;padding:7px;background:#00f0ff;color:#000;border:0;border-radius:6px;font-weight:700;cursor:pointer">Eval bar</button><div id="ch-out" style="margin-top:10px;font-size:12px;min-height:40px"></div>';document.body.appendChild(p);document.getElementById('ch-x').onclick=()=>p.remove();document.getElementById('ch-eval').onclick=()=>{document.getElementById('ch-out').innerHTML='<div style="height:8px;background:#333;border-radius:4px;overflow:hidden"><div style="width:52%;height:100%;background:linear-gradient(90deg,#0ff,#b8ff3c)"></div></div><div style="margin-top:6px;opacity:.8">≈ +0.3 (local stub)</div><div style="margin-top:4px;font-size:11px">Hook Stockfish WASM for live eval</div>'};})();`;
-      copy(code);
+      copy(`javascript:(function(){if(document.getElementById('ch-helper'))return;const p=document.createElement('div');p.id='ch-helper';p.style.cssText='position:fixed;top:80px;right:16px;z-index:99999;width:220px;background:#12121c;border:1px solid #00f0ff;border-radius:12px;padding:12px;color:#e8e8f0;font:13px system-ui;box-shadow:0 0 20px rgba(0,240,255,.3)';p.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="color:#0ff">Chess Helper</b><span id="ch-x" style="cursor:pointer;opacity:.6">✕</span></div><div style="font-size:11px;opacity:.7;margin-bottom:8px">Paste FEN or use on any board</div><input id="ch-fen" placeholder="FEN..." style="width:100%;background:#0a0a12;border:1px solid #333;color:#fff;padding:6px;border-radius:6px;margin-bottom:8px"><button id="ch-eval" style="width:100%;padding:7px;background:#00f0ff;color:#000;border:0;border-radius:6px;font-weight:700;cursor:pointer">Eval bar</button><div id="ch-out" style="margin-top:10px;font-size:12px;min-height:40px"></div>';document.body.appendChild(p);document.getElementById('ch-x').onclick=()=>p.remove();document.getElementById('ch-eval').onclick=()=>{document.getElementById('ch-out').innerHTML='<div style="height:8px;background:#333;border-radius:4px;overflow:hidden"><div style="width:52%;height:100%;background:linear-gradient(90deg,#0ff,#b8ff3c)"></div></div><div style="margin-top:6px;opacity:.8">≈ +0.3 (stub)</div><div style="margin-top:4px;font-size:11px">Hook Stockfish WASM for live</div>'};})();`);
     }
 
     function copyWeWill() {
-      const code = `javascript:(function(){if(document.getElementById('ww-pad'))return;const d=document.createElement('div');d.id='ww-pad';d.style.cssText='position:fixed;bottom:20px;left:20px;z-index:99999;width:min(340px,90vw);background:#12121c;border:1px solid #ff2d95;border-radius:12px;padding:12px;color:#e8e8f0;font:13px system-ui;box-shadow:0 0 18px rgba(255,45,149,.3)';d.innerHTML='<div style="display:flex;justify-content:space-between;margin-bottom:8px"><b style="color:#ff2d95">WeWillWrite Pad</b><span id="ww-x" style="cursor:pointer">✕</span></div><textarea id="ww-ta" rows="6" placeholder="Draft here, then copy into the real box..." style="width:100%;background:#0a0a12;border:1px solid #333;color:#fff;padding:8px;border-radius:8px;resize:vertical"></textarea><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span id="ww-c" style="font-size:11px;opacity:.6">0 chars</span><button id="ww-copy" style="padding:6px 12px;background:#ff2d95;color:#fff;border:0;border-radius:6px;font-weight:700;cursor:pointer">Copy</button></div>';document.body.appendChild(d);const ta=document.getElementById('ww-ta');ta.oninput=()=>document.getElementById('ww-c').textContent=ta.value.length+' chars';document.getElementById('ww-x').onclick=()=>d.remove();document.getElementById('ww-copy').onclick=()=>{navigator.clipboard.writeText(ta.value);alert('copied')};})();`;
-      copy(code);
+      copy(`javascript:(function(){if(document.getElementById('ww-pad'))return;const d=document.createElement('div');d.id='ww-pad';d.style.cssText='position:fixed;bottom:20px;left:20px;z-index:99999;width:min(340px,90vw);background:#12121c;border:1px solid #ff2d95;border-radius:12px;padding:12px;color:#e8e8f0;font:13px system-ui;box-shadow:0 0 18px rgba(255,45,149,.3)';d.innerHTML='<div style="display:flex;justify-content:space-between;margin-bottom:8px"><b style="color:#ff2d95">WeWillWrite Pad</b><span id="ww-x" style="cursor:pointer">✕</span></div><textarea id="ww-ta" rows="6" placeholder="Draft here, then copy into the real box..." style="width:100%;background:#0a0a12;border:1px solid #333;color:#fff;padding:8px;border-radius:8px;resize:vertical"></textarea><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span id="ww-c" style="font-size:11px;opacity:.6">0 chars</span><button id="ww-copy" style="padding:6px 12px;background:#ff2d95;color:#fff;border:0;border-radius:6px;font-weight:700;cursor:pointer">Copy</button></div>';document.body.appendChild(d);const ta=document.getElementById('ww-ta');ta.oninput=()=>document.getElementById('ww-c').textContent=ta.value.length+' chars';document.getElementById('ww-x').onclick=()=>d.remove();document.getElementById('ww-copy').onclick=()=>{navigator.clipboard.writeText(ta.value);alert('copied')};})();`);
     }
 
     function copyBlooket() {
-      const code = `javascript:(function(){alert('Blooket starter — open console on play.blooket.com and look for gameState / correct answers in React fiber. Full auto scripts change often; search Greasy Fork for current builds.');})();`;
-      copy(code);
+      copy(`javascript:(function(){alert('Blooket — open console on play.blooket.com and look for gameState / correct answers in React fiber. Full auto scripts change often; search Greasy Fork for current builds.');})();`);
     }
 
     function copyQuizizz() {
-      const code = `javascript:(function(){alert('Quizizz starter — answers often live in window.__NEXT_DATA__ or the quiz response. Open Network tab, filter XHR, find the question payload.');})();`;
-      copy(code);
+      copy(`javascript:(function(){alert('Quizizz — answers often live in window.__NEXT_DATA__ or the quiz XHR response. Open Network tab, filter XHR, find the question payload.');})();`);
     }
 
     function copyDeploy() {
-      const steps = `1. Repo: https://github.com/Unable066/flarehack-hub\n2. Cloudflare Dashboard → Pages → Create project → Connect to Git\n3. Select Unable066/flarehack-hub\n4. Build command: (leave blank)\n   Output directory: /\n5. Deploy → get *.pages.dev link\n6. Optional: custom domain`;
-      copy(steps);
+      copy(`1. Cloudflare Dashboard → Pages → Create project\n2. Connect to Git → select Unable066/flarehack-hub\n3. Build command: (leave blank)\n4. Output directory: /\n5. Deploy → get your *.pages.dev link\n6. Optional: add custom domain later`);
     }
   </script>
 </body>
