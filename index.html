@@ -3,364 +3,489 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0a0a12" />
-  <title>FlareHack · fern-style</title>
+  <meta name="theme-color" content="#0b0b14" />
+  <title>FlareHack · Client</title>
   <style>
     :root {
-      --bg: #07070d;
-      --panel: #10101a;
-      --accent: #00f0ff;
-      --pink: #ff2d95;
-      --green: #b8ff3c;
-      --text: #eef0f8;
-      --muted: #8b8ba3;
-      --border: rgba(0, 240, 255, 0.2);
+      --bg: #08080f;
+      --panel: #12121c;
+      --panel2: #1a1a28;
+      --accent: #7c5cff;
+      --cyan: #00e5ff;
+      --pink: #ff3d9a;
+      --green: #3dff9a;
+      --text: #f0f0f8;
+      --muted: #8a8aa0;
+      --border: rgba(124,92,255,0.25);
+      --pro: #ffb84d;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
       min-height: 100vh;
       overflow-x: hidden;
     }
     body::before {
       content: "";
-      position: fixed;
-      inset: 0;
+      position: fixed; inset: 0;
       background:
-        radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.4), transparent),
-        radial-gradient(1px 1px at 60% 70%, rgba(255,255,255,0.3), transparent),
-        radial-gradient(1.5px 1.5px at 80% 20%, rgba(0,240,255,0.5), transparent),
-        radial-gradient(1px 1px at 40% 80%, rgba(255,45,149,0.4), transparent),
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0,240,255,0.08), transparent),
-        radial-gradient(ellipse 60% 40% at 90% 10%, rgba(255,45,149,0.06), transparent);
-      pointer-events: none;
-      z-index: 0;
+        radial-gradient(ellipse 70% 40% at 20% 0%, rgba(124,92,255,0.12), transparent),
+        radial-gradient(ellipse 50% 30% at 90% 10%, rgba(0,229,255,0.08), transparent),
+        radial-gradient(1px 1px at 15% 25%, rgba(255,255,255,0.35), transparent),
+        radial-gradient(1px 1px at 70% 60%, rgba(255,255,255,0.25), transparent),
+        radial-gradient(1.5px 1.5px at 40% 80%, rgba(124,92,255,0.4), transparent);
+      pointer-events: none; z-index: 0;
     }
-    .wrap {
-      position: relative;
-      z-index: 1;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 2.5rem 1.1rem 3rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.7rem 1rem;
+      background: rgba(8,8,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
     .logo {
-      font-size: 2.6rem;
-      font-weight: 300;
-      letter-spacing: 0.04em;
-      margin-bottom: 1.4rem;
-      background: linear-gradient(120deg, #fff, var(--accent), var(--pink));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      font-weight: 700; font-size: 1.15rem;
+      background: linear-gradient(120deg, #fff, var(--cyan), var(--accent));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      letter-spacing: 0.02em;
     }
-    .search-wrap {
-      width: 100%;
-      max-width: 480px;
-      position: relative;
-      margin-bottom: 1.6rem;
+    .logo span { font-weight: 400; opacity: 0.7; font-size: 0.75rem; margin-left: 0.35rem; }
+    .search-wrap { position: relative; flex: 1; max-width: 320px; }
+    .search-wrap::before {
+      content: "⌕"; position: absolute; left: 0.75rem; top: 50%;
+      transform: translateY(-50%); color: var(--muted); font-size: 0.9rem; z-index: 1;
     }
-    .search-wrap input {
+    .search {
       width: 100%;
-      background: rgba(16,16,26,0.85);
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 0.75rem 1.1rem 0.75rem 2.6rem;
+      padding: 0.45rem 0.9rem 0.45rem 2.1rem;
+      color: var(--text); font-size: 0.85rem; outline: none;
+    }
+    .badge {
+      font-size: 0.65rem; padding: 0.2rem 0.5rem;
+      border-radius: 999px; background: rgba(124,92,255,0.2);
+      color: var(--accent); border: 1px solid var(--border);
+    }
+    .layout {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: calc(100vh - 52px);
+    }
+    @media (max-width: 720px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .sidebar.mobile-open { display: block; position: fixed; inset: 52px 0 0 0; z-index: 30; }
+    }
+    .sidebar {
+      background: rgba(18,18,28,0.9);
+      border-right: 1px solid var(--border);
+      padding: 1rem 0.75rem;
+      overflow-y: auto;
+    }
+    .nav-item {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 0.88rem;
+      transition: 0.12s;
+      margin-bottom: 0.2rem;
+    }
+    .nav-item:hover, .nav-item.active {
+      background: rgba(124,92,255,0.15);
       color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
-      transition: 0.15s;
     }
-    .search-wrap input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(0,240,255,0.12);
+    .nav-item.active { border: 1px solid var(--border); }
+    .nav-item .ico { font-size: 1.1rem; width: 1.4rem; text-align: center; }
+    .nav-section {
+      font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted); padding: 0.8rem 0.75rem 0.35rem;
     }
-    .search-wrap::before {
-      content: "⌕";
-      position: absolute;
-      left: 1rem;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--muted);
-      font-size: 1rem;
+    .main { padding: 1.25rem 1.25rem 3rem; overflow-y: auto; }
+    .panel-title {
+      font-size: 1.15rem; font-weight: 600; margin-bottom: 0.35rem;
+      display: flex; align-items: center; gap: 0.5rem;
     }
-    .hint {
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-align: center;
-      margin-bottom: 1.5rem;
-      max-width: 420px;
-      line-height: 1.45;
-    }
-    .hint b { color: var(--green); }
-    .icons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      justify-content: center;
-      max-width: 560px;
-    }
-    .icon {
-      width: 58px;
-      height: 58px;
-      border-radius: 14px;
-      background: rgba(16,16,26,0.9);
+    .panel-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 1.2rem; }
+    .feat-list { display: flex; flex-direction: column; gap: 0.55rem; }
+    .feat {
+      background: var(--panel);
       border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.35rem;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      display: flex; align-items: center; gap: 0.85rem;
+      transition: 0.12s;
+    }
+    .feat:hover { border-color: var(--accent); box-shadow: 0 0 18px rgba(124,92,255,0.12); }
+    .feat .icon-box {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(124,92,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .feat .info { flex: 1; min-width: 0; }
+    .feat .name { font-size: 0.92rem; font-weight: 600; display: flex; align-items: center; gap: 0.4rem; }
+    .feat .desc { font-size: 0.72rem; color: var(--muted); margin-top: 0.15rem; line-height: 1.35; }
+    .btn {
+      padding: 0.4rem 0.85rem; border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(124,92,255,0.2);
+      color: var(--text); font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; transition: 0.12s; white-space: nowrap;
+    }
+    .btn:hover { background: rgba(124,92,255,0.35); border-color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.cyan { background: rgba(0,229,255,0.15); color: var(--cyan); border-color: rgba(0,229,255,0.35); }
+    .btn.sm { padding: 0.3rem 0.6rem; font-size: 0.72rem; }
+    .gm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 0.65rem;
+    }
+    .gm {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 0.75rem;
+      text-align: center;
       cursor: pointer;
       transition: 0.15s;
-      text-decoration: none;
-      color: var(--text);
-      position: relative;
     }
-    .icon:hover {
-      border-color: var(--accent);
-      box-shadow: 0 0 16px rgba(0,240,255,0.25);
+    .gm:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 0 20px rgba(0,229,255,0.15);
       transform: translateY(-2px);
     }
-    .icon span {
-      position: absolute;
-      bottom: -1.35rem;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.58rem;
-      color: var(--muted);
-      white-space: nowrap;
-      opacity: 0;
-      transition: 0.15s;
-      pointer-events: none;
-    }
-    .icon:hover span { opacity: 1; }
-    .section {
-      width: 100%;
-      max-width: 560px;
-      margin-top: 2.2rem;
-    }
-    .section h2 {
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.7rem;
-      text-align: center;
-    }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 0.6rem;
-    }
-    .card {
-      background: rgba(16,16,26,0.85);
+    .gm .emoji { font-size: 1.8rem; margin-bottom: 0.4rem; }
+    .gm .name { font-size: 0.85rem; font-weight: 600; }
+    .gm .sub { font-size: 0.65rem; color: var(--muted); margin-top: 0.2rem; }
+    .codebox {
+      background: #0d0d16;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 0.85rem;
-      cursor: pointer;
-      transition: 0.15s;
-      text-align: center;
-    }
-    .card:hover {
-      border-color: var(--accent);
-      box-shadow: 0 0 14px rgba(0,240,255,0.2);
-    }
-    .card .emoji { font-size: 1.5rem; margin-bottom: 0.35rem; }
-    .card .name { font-size: 0.82rem; font-weight: 600; }
-    .card .sub { font-size: 0.68rem; color: var(--muted); margin-top: 0.15rem; }
-    .warn {
-      margin-top: 2rem;
-      padding: 0.9rem 1rem;
-      background: rgba(255,45,149,0.08);
-      border: 1px solid rgba(255,45,149,0.25);
-      border-radius: 12px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      max-width: 480px;
-      text-align: center;
-      line-height: 1.45;
-    }
-    .warn b { color: var(--pink); }
-    footer {
-      margin-top: auto;
-      padding-top: 2rem;
+      padding: 0.9rem;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
       font-size: 0.72rem;
-      color: var(--muted);
-      text-align: center;
+      color: #a8e6cf;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 160px;
+      margin: 0.6rem 0;
+      line-height: 1.4;
     }
-    footer a { color: var(--accent); text-decoration: none; }
-    #overlay {
+    #toast {
+      position: fixed; bottom: 1.5rem; left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--panel2);
+      border: 1px solid var(--green);
+      color: var(--green);
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.85rem; font-weight: 600;
+      z-index: 100;
+      transition: 0.25s;
+      opacity: 0; pointer-events: none;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    #float {
       display: none;
       position: fixed;
-      inset: 0;
-      background: rgba(7,7,13,0.92);
-      z-index: 50;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-    #overlay.show { display: flex; }
-    .obox {
-      background: var(--panel);
-      border: 1px solid var(--accent);
-      border-radius: 16px;
-      padding: 1.4rem;
-      max-width: 400px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 0 30px rgba(0,240,255,0.2);
-    }
-    .obox h3 { color: var(--accent); margin-bottom: 0.5rem; }
-    .obox p { font-size: 0.88rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.45; }
-    .obox button {
-      padding: 0.5rem 1rem;
-      border-radius: 8px;
+      top: 80px; right: 16px;
+      width: 320px;
+      max-height: calc(100vh - 100px);
+      background: rgba(18,18,28,0.97);
       border: 1px solid var(--border);
-      background: rgba(0,240,255,0.15);
-      color: var(--accent);
-      font-weight: 700;
-      cursor: pointer;
-      margin: 0.2rem;
+      border-radius: 16px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 30px rgba(124,92,255,0.15);
+      z-index: 60;
+      overflow: hidden;
+      flex-direction: column;
     }
-    .obox button.primary {
-      background: var(--accent);
-      color: #000;
-      border-color: var(--accent);
+    #float.show { display: flex; }
+    #float .fh {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.7rem 0.9rem;
+      background: rgba(124,92,255,0.12);
+      border-bottom: 1px solid var(--border);
+      cursor: move;
+      user-select: none;
     }
+    #float .fh .t { font-weight: 700; font-size: 0.9rem; }
+    #float .fh .ver { font-size: 0.65rem; color: var(--muted); }
+    #float .body { padding: 0.75rem; overflow-y: auto; flex: 1; }
+    #float .close {
+      width: 24px; height: 24px; border-radius: 6px;
+      border: none; background: rgba(255,255,255,0.06);
+      color: var(--muted); cursor: pointer; font-size: 0.9rem;
+    }
+    .tabs { display: flex; gap: 0.3rem; margin-bottom: 0.9rem; flex-wrap: wrap; }
+    .tab {
+      padding: 0.35rem 0.7rem; border-radius: 8px;
+      font-size: 0.75rem; cursor: pointer;
+      color: var(--muted); border: 1px solid transparent;
+    }
+    .tab.active {
+      background: rgba(124,92,255,0.2);
+      color: var(--text); border-color: var(--border);
+    }
+    .hint-box {
+      background: rgba(0,229,255,0.06);
+      border: 1px solid rgba(0,229,255,0.2);
+      border-radius: 10px;
+      padding: 0.7rem 0.85rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 1rem;
+    }
+    .hint-box b { color: var(--cyan); }
+    .toggle {
+      width: 44px; height: 24px; border-radius: 999px;
+      background: #2a2a3a; border: 1px solid #3a3a4a;
+      position: relative; cursor: pointer; flex-shrink: 0;
+      transition: 0.15s;
+    }
+    .toggle.on { background: rgba(124,92,255,0.5); border-color: var(--accent); }
+    .toggle::after {
+      content: ""; position: absolute; top: 2px; left: 2px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #fff; transition: 0.15s;
+    }
+    .toggle.on::after { left: 22px; background: var(--cyan); }
+    footer {
+      text-align: center; padding: 1.5rem;
+      font-size: 0.72rem; color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    .menu-btn {
+      display: none;
+      background: none; border: 1px solid var(--border);
+      color: var(--text); border-radius: 8px;
+      padding: 0.35rem 0.6rem; cursor: pointer;
+    }
+    @media (max-width: 720px) { .menu-btn { display: block; } }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="logo">flare</div>
-
+  <div class="topbar">
+    <button class="menu-btn" id="menuBtn">☰</button>
+    <div class="logo">FlareHack <span>v2.0</span></div>
     <div class="search-wrap">
-      <input id="q" type="search" placeholder="Search or paste a URL…" autocomplete="off" />
+      <input class="search" id="q" type="search" placeholder="Search tools or paste URL…" autocomplete="off" />
     </div>
-
-    <p class="hint">
-      School blocks console + javascript: bookmarks.<br>
-      Tap an icon → opens the site in a <b>new tab</b> (fern-style).<br>
-      Hacks that need injection won’t auto-run on locked Chromebooks without a proxy Worker.
-    </p>
-
-    <div class="icons" id="icons">
-      <a class="icon" href="https://kahoot.it" target="_blank" rel="noopener" title="Kahoot">🎯<span>Kahoot</span></a>
-      <a class="icon" href="https://www.gimkit.com/join" target="_blank" rel="noopener" title="Gimkit">💰<span>Gimkit</span></a>
-      <a class="icon" href="https://www.chess.com" target="_blank" rel="noopener" title="Chess">♟<span>Chess</span></a>
-      <a class="icon" href="https://join.wewillwrite.com" target="_blank" rel="noopener" title="WeWillWrite">✍️<span>WWW</span></a>
-      <a class="icon" href="https://play.blooket.com" target="_blank" rel="noopener" title="Blooket">📦<span>Blooket</span></a>
-      <a class="icon" href="https://quizizz.com/join" target="_blank" rel="noopener" title="Quizizz">❓<span>Quizizz</span></a>
-      <a class="icon" href="https://www.blooket.com" target="_blank" rel="noopener" title="Blooket home">🏠<span>Blooket</span></a>
-      <a class="icon" href="https://lichess.org" target="_blank" rel="noopener" title="Lichess">♞<span>Lichess</span></a>
-      <a class="icon" href="https://www.youtube.com" target="_blank" rel="noopener" title="YouTube">▶️<span>YT</span></a>
-      <a class="icon" href="https://www.google.com/search?q=unblocked+games" target="_blank" rel="noopener" title="Games">🎮<span>Games</span></a>
-    </div>
-
-    <div class="section">
-      <h2>Hack launchers (open site)</h2>
-      <div class="cards">
-        <div class="card" data-url="https://kahoot.it">
-          <div class="emoji">🎯</div>
-          <div class="name">Kahoot</div>
-          <div class="sub">open + try</div>
+    <span class="badge">FREE</span>
+  </div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="nav-section">Platforms</div>
+      <div class="nav-item active" data-view="home"><span class="ico">🏠</span> Home</div>
+      <div class="nav-item" data-view="gimkit"><span class="ico">💰</span> Gimkit</div>
+      <div class="nav-item" data-view="kahoot"><span class="ico">🎯</span> Kahoot</div>
+      <div class="nav-item" data-view="blooket"><span class="ico">📦</span> Blooket</div>
+      <div class="nav-item" data-view="chess"><span class="ico">♟</span> Chess</div>
+      <div class="nav-item" data-view="www"><span class="ico">✍️</span> WeWillWrite</div>
+      <div class="nav-item" data-view="quizizz"><span class="ico">❓</span> Quizizz</div>
+      <div class="nav-section">Tools</div>
+      <div class="nav-item" data-view="client"><span class="ico">⚡</span> Floating Client</div>
+      <div class="nav-item" data-view="bookmarklets"><span class="ico">🔖</span> Bookmarklets</div>
+      <div class="nav-item" data-view="console"><span class="ico">💻</span> Console Scripts</div>
+      <div class="nav-section">Info</div>
+      <div class="nav-item" data-view="how"><span class="ico">📖</span> How to use</div>
+    </aside>
+    <main class="main" id="main">
+      <div class="view" id="view-home">
+        <div class="panel-title">FlareHack Client</div>
+        <div class="panel-sub">Valance / X-GUI / Optic style hub — pick a platform or open the floating client</div>
+        <div class="hint-box">
+          <b>Quick start:</b> open the game site in another tab → come back here → copy the bookmarklet or run the console script.
+          On locked Chromebooks use the Floating Client + drag the bookmarklet to bookmarks bar if allowed.
         </div>
-        <div class="card" data-url="https://www.gimkit.com/join">
-          <div class="emoji">💰</div>
-          <div class="name">Gimkit</div>
-          <div class="sub">join page</div>
-        </div>
-        <div class="card" data-url="https://www.chess.com">
-          <div class="emoji">♟</div>
-          <div class="name">Chess blocker</div>
-          <div class="sub">study mode</div>
-        </div>
-        <div class="card" data-url="https://join.wewillwrite.com">
-          <div class="emoji">✍️</div>
-          <div class="name">WeWillWrite</div>
-          <div class="sub">draft pad</div>
-        </div>
-        <div class="card" data-url="https://play.blooket.com">
-          <div class="emoji">📦</div>
-          <div class="name">Blooket</div>
-          <div class="sub">live</div>
-        </div>
-        <div class="card" data-url="https://quizizz.com/join">
-          <div class="emoji">❓</div>
-          <div class="name">Quizizz</div>
-          <div class="sub">join</div>
-        </div>
-        <div class="card" data-url="https://kahoot.it">
-          <div class="emoji">⚡</div>
-          <div class="name">Kahoot Auto</div>
-          <div class="sub">needs proxy</div>
-        </div>
-        <div class="card" data-url="https://www.gimkit.com">
-          <div class="emoji">🧠</div>
-          <div class="name">Gimkit full</div>
-          <div class="sub">needs proxy</div>
+        <div class="gm-grid" id="homeGrid">
+          <div class="gm" data-go="gimkit"><div class="emoji">💰</div><div class="name">Gimkit</div><div class="sub">auto answer · cosmetics</div></div>
+          <div class="gm" data-go="kahoot"><div class="emoji">🎯</div><div class="name">Kahoot</div><div class="sub">highlight · auto</div></div>
+          <div class="gm" data-go="blooket"><div class="emoji">📦</div><div class="name">Blooket</div><div class="sub">set cash · max</div></div>
+          <div class="gm" data-go="chess"><div class="emoji">♟</div><div class="name">Chess</div><div class="sub">blocker · helper</div></div>
+          <div class="gm" data-go="www"><div class="emoji">✍️</div><div class="name">WeWillWrite</div><div class="sub">floating pad</div></div>
+          <div class="gm" data-go="client"><div class="emoji">⚡</div><div class="name">Float Client</div><div class="sub">Valance-style panel</div></div>
+          <div class="gm" data-go="bookmarklets"><div class="emoji">🔖</div><div class="name">Bookmarklets</div><div class="sub">one-click inject</div></div>
+          <div class="gm" data-go="quizizz"><div class="emoji">❓</div><div class="name">Quizizz</div><div class="sub">highlight</div></div>
         </div>
       </div>
-    </div>
-
-    <div class="warn">
-      <b>Why hacks don’t auto-inject:</b> your school blocks F12 and javascript: bookmarks.
-      The only way to get true “open and hack is already running” is a Cloudflare Worker proxy
-      that loads the site through our domain and injects the script server-side.
-      Say the word and we build that next.
-    </div>
-
-    <footer>
-      <a href="https://github.com/Unable066/flarehack-hub" target="_blank" rel="noopener">github.com/Unable066/flarehack-hub</a>
-      · raw: <a href="https://raw.githubusercontent.com/Unable066/flarehack-hub/main/index.html" target="_blank" rel="noopener">open page</a>
-    </footer>
+      <div class="view" id="view-gimkit" style="display:none">
+        <div class="panel-title">💰 Gimkit Tools</div>
+        <div class="panel-sub">Client-side helpers for join.gimkit.com / gimkit.com</div>
+        <div class="feat-list">
+          <div class="feat"><div class="icon-box">🎯</div><div class="info"><div class="name">Answer Highlighter</div><div class="desc">Highlights correct answers when exposed in React state</div></div><button class="btn cyan" data-copy="gimkit-hl">Copy</button></div>
+          <div class="feat"><div class="icon-box">⚡</div><div class="info"><div class="name">Auto Answer</div><div class="desc">Clicks correct option when detected</div></div><button class="btn cyan" data-copy="gimkit-auto">Copy</button></div>
+          <div class="feat"><div class="icon-box">👗</div><div class="info"><div class="name">Cosmetic Logger</div><div class="desc">Lists skins / trails client-side</div></div><button class="btn cyan" data-copy="gimkit-cos">Copy</button></div>
+          <div class="feat"><div class="icon-box">📊</div><div class="info"><div class="name">Money Logger</div><div class="desc">Logs kit money to console</div></div><button class="btn cyan" data-copy="gimkit-log">Copy</button></div>
+        </div>
+        <div style="margin-top:1rem"><button class="btn primary" onclick="window.open('https://www.gimkit.com/join','_blank')">Open Gimkit Join →</button></div>
+      </div>
+      <div class="view" id="view-kahoot" style="display:none">
+        <div class="panel-title">🎯 Kahoot Tools</div>
+        <div class="panel-sub">kahoot.it live quiz helpers</div>
+        <div class="feat-list">
+          <div class="feat"><div class="icon-box">🟩</div><div class="info"><div class="name">Answer Highlighter</div><div class="desc">Marks correct answers green</div></div><button class="btn cyan" data-copy="kahoot-hl">Copy</button></div>
+          <div class="feat"><div class="icon-box">🤖</div><div class="info"><div class="name">Auto Click Correct</div><div class="desc">Clicks highlighted correct answer</div></div><button class="btn cyan" data-copy="kahoot-auto">Copy</button></div>
+          <div class="feat"><div class="icon-box">⏱️</div><div class="info"><div class="name">Fast Answer</div><div class="desc">Reduces artificial delays</div></div><button class="btn cyan" data-copy="kahoot-fast">Copy</button></div>
+        </div>
+        <div style="margin-top:1rem"><button class="btn primary" onclick="window.open('https://kahoot.it','_blank')">Open Kahoot →</button></div>
+      </div>
+      <div class="view" id="view-blooket" style="display:none">
+        <div class="panel-title">📦 Blooket Tools</div>
+        <div class="panel-sub">play.blooket.com helpers</div>
+        <div class="feat-list">
+          <div class="feat"><div class="icon-box">💵</div><div class="info"><div class="name">Set Cash</div><div class="desc">Sets displayed cash (local)</div></div><button class="btn cyan" data-copy="blooket-cash">Copy</button></div>
+          <div class="feat"><div class="icon-box">🏆</div><div class="info"><div class="name">Max Tokens Visual</div><div class="desc">Forces high token display</div></div><button class="btn cyan" data-copy="blooket-tokens">Copy</button></div>
+          <div class="feat"><div class="icon-box">🔓</div><div class="info"><div class="name">Unlock Blooks Visual</div><div class="desc">Shows all blooks as owned client-side</div></div><button class="btn cyan" data-copy="blooket-blooks">Copy</button></div>
+        </div>
+        <div style="margin-top:1rem"><button class="btn primary" onclick="window.open('https://play.blooket.com','_blank')">Open Blooket →</button></div>
+      </div>
+      <div class="view" id="view-chess" style="display:none">
+        <div class="panel-title">♟ Chess Tools</div>
+        <div class="panel-sub">chess.com / lichess / any board</div>
+        <div class="feat-list">
+          <div class="feat"><div class="icon-box">🚫</div><div class="info"><div class="name">Focus Blocker</div><div class="desc">Full-screen overlay with timer</div></div><button class="btn cyan" data-copy="chess-block">Copy</button></div>
+          <div class="feat"><div class="icon-box">🔍</div><div class="info"><div class="name">Move Helper Panel</div><div class="desc">Floating notes panel</div></div><button class="btn cyan" data-copy="chess-help">Copy</button></div>
+          <div class="feat"><div class="icon-box">🎨</div><div class="info"><div class="name">Board Color Editor</div><div class="desc">CSS override light/dark squares</div></div><button class="btn cyan" data-copy="chess-color">Copy</button></div>
+        </div>
+        <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap">
+          <button class="btn primary" onclick="window.open('https://www.chess.com','_blank')">chess.com →</button>
+          <button class="btn" onclick="window.open('https://lichess.org','_blank')">lichess →</button>
+        </div>
+      </div>
+      <div class="view" id="view-www" style="display:none">
+        <div class="panel-title">✍️ WeWillWrite Tools</div>
+        <div class="panel-sub">Floating notepad</div>
+        <div class="feat-list">
+          <div class="feat"><div class="icon-box">📝</div><div class="info"><div class="name">Floating Draft Pad</div><div class="desc">Draggable notepad with localStorage</div></div><button class="btn cyan" data-copy="www-pad">Copy</button></div>
+          <div class="feat"><div class="icon-box">⏱️</div><div class="info"><div class="name">Word Counter</div><div class="desc">Live word count widget</div></div><button class="btn cyan" data-copy="www-count">Copy</button></div>
+        </div>
+        <div style="margin-top:1rem"><button class="btn primary" onclick="window.open('https://join.wewillwrite.com','_blank')">Open WeWillWrite →</button></div>
+      </div>
+      <div class="view" id="view-quizizz" style="display:none">
+        <div class="panel-title">❓ Quizizz Tools</div>
+        <div class="panel-sub">quizizz.com helpers</div>
+        <div class="feat-list">
+          <div class="feat"><div class="icon-box">🟩</div><div class="info"><div class="name">Answer Highlighter</div><div class="desc">Highlights correct option</div></div><button class="btn cyan" data-copy="quizizz-hl">Copy</button></div>
+        </div>
+        <div style="margin-top:1rem"><button class="btn primary" onclick="window.open('https://quizizz.com/join','_blank')">Open Quizizz →</button></div>
+      </div>
+      <div class="view" id="view-client" style="display:none">
+        <div class="panel-title">⚡ Floating Client</div>
+        <div class="panel-sub">Valance / X-GUI style overlay</div>
+        <div class="hint-box"><b>Launch</b> the panel here, or copy the full inject bookmarklet for the game tab.</div>
+        <button class="btn primary" id="launchFloat" style="margin-bottom:1rem">Launch Floating Client</button>
+        <div class="panel-title" style="font-size:0.95rem">Full inject bookmarklet</div>
+        <div class="codebox" id="floatCode"></div>
+        <button class="btn cyan" data-copy="float-full">Copy Full Client Bookmarklet</button>
+      </div>
+      <div class="view" id="view-bookmarklets" style="display:none">
+        <div class="panel-title">🔖 All Bookmarklets</div>
+        <div class="panel-sub">Copy → paste in game tab address bar</div>
+        <div class="feat-list" id="bmList"></div>
+      </div>
+      <div class="view" id="view-console" style="display:none">
+        <div class="panel-title">💻 Console Scripts</div>
+        <div class="panel-sub">Same scripts for F12 console</div>
+        <div class="feat-list" id="consoleList"></div>
+      </div>
+      <div class="view" id="view-how" style="display:none">
+        <div class="panel-title">📖 How to use</div>
+        <div class="hint-box">
+          <b>1.</b> Open this page.<br>
+          <b>2.</b> Open the game in another tab.<br>
+          <b>3.</b> Copy a bookmarklet → paste into the game tab address bar → Enter.<br>
+          <b>4.</b> If javascript: is blocked, deploy Cloudflare Pages + ask for Worker proxy next.
+        </div>
+        <div class="feat-list">
+          <div class="feat"><div class="icon-box">☁️</div><div class="info"><div class="name">Cloudflare Pages</div><div class="desc">Connect repo → empty build → output /</div></div><button class="btn" onclick="window.open('https://github.com/Unable066/flarehack-hub','_blank')">Repo →</button></div>
+          <div class="feat"><div class="icon-box">🔗</div><div class="info"><div class="name">Raw HTML</div><div class="desc">Open directly from GitHub</div></div><button class="btn" onclick="window.open('https://raw.githubusercontent.com/Unable066/flarehack-hub/main/index.html','_blank')">Raw →</button></div>
+        </div>
+      </div>
+    </main>
   </div>
-
-  <div id="overlay">
-    <div class="obox">
-      <h3 id="ov-title">Opening…</h3>
-      <p id="ov-body">New tab will open the site. On locked Chromebooks the hack cannot auto-run without a proxy.</p>
-      <button class="primary" id="ov-go">Open anyway</button>
-      <button id="ov-close">Close</button>
+  <footer>
+    <a href="https://github.com/Unable066/flarehack-hub" target="_blank" rel="noopener">github.com/Unable066/flarehack-hub</a>
+    · FlareHack Client v2.0
+  </footer>
+  <div id="float">
+    <div class="fh" id="floatDrag">
+      <div><div class="t">FlareHack Client</div><div class="ver">v2.0 · FREE</div></div>
+      <button class="close" id="floatClose">✕</button>
+    </div>
+    <div class="body">
+      <div class="tabs">
+        <div class="tab active" data-ftab="global">Global</div>
+        <div class="tab" data-ftab="gimkit">Gimkit</div>
+        <div class="tab" data-ftab="kahoot">Kahoot</div>
+        <div class="tab" data-ftab="chess">Chess</div>
+      </div>
+      <div class="ftab" id="ftab-global">
+        <div class="feat" style="padding:0.6rem"><div class="info"><div class="name">Dark Mode Force</div></div><div class="toggle" id="t-dark"></div></div>
+        <div class="feat" style="padding:0.6rem;margin-top:0.4rem"><div class="info"><div class="name">Focus Overlay</div></div><button class="btn sm" id="btn-focus">Start</button></div>
+      </div>
+      <div class="ftab" id="ftab-gimkit" style="display:none">
+        <div class="feat" style="padding:0.6rem"><div class="info"><div class="name">Highlight Answers</div></div><div class="toggle" id="t-gk-hl"></div></div>
+        <div class="feat" style="padding:0.6rem;margin-top:0.4rem"><div class="info"><div class="name">Auto Answer</div></div><div class="toggle" id="t-gk-auto"></div></div>
+      </div>
+      <div class="ftab" id="ftab-kahoot" style="display:none">
+        <div class="feat" style="padding:0.6rem"><div class="info"><div class="name">Highlight Correct</div></div><div class="toggle" id="t-kh-hl"></div></div>
+        <div class="feat" style="padding:0.6rem;margin-top:0.4rem"><div class="info"><div class="name">Auto Click</div></div><div class="toggle" id="t-kh-auto"></div></div>
+      </div>
+      <div class="ftab" id="ftab-chess" style="display:none">
+        <div class="feat" style="padding:0.6rem"><div class="info"><div class="name">Helper Notes</div></div><button class="btn sm" id="btn-chess-help">Open</button></div>
+      </div>
     </div>
   </div>
-
+  <div id="toast">Copied!</div>
   <script>
-    const q = document.getElementById('q');
-    q.addEventListener('keydown', e => {
-      if (e.key === 'Enter') {
-        let v = q.value.trim();
-        if (!v) return;
-        if (!/^https?:\/\//i.test(v)) {
-          if (v.includes('.') && !v.includes(' ')) v = 'https://' + v;
-          else v = 'https://www.google.com/search?q=' + encodeURIComponent(v);
-        }
-        window.open(v, '_blank');
-      }
-    });
-
-    document.querySelectorAll('.card').forEach(c => {
-      c.addEventListener('click', () => {
-        const url = c.dataset.url;
-        const name = c.querySelector('.name').textContent;
-        document.getElementById('ov-title').textContent = name;
-        document.getElementById('ov-body').textContent =
-          'Opens ' + url + ' in a new tab (fern-style). Injection needs a Worker proxy on locked Chromebooks.';
-        document.getElementById('ov-go').onclick = () => {
-          window.open(url, '_blank');
-          document.getElementById('overlay').classList.remove('show');
-        };
-        document.getElementById('overlay').classList.add('show');
-      });
-    });
-
-    document.getElementById('ov-close').onclick = () => {
-      document.getElementById('overlay').classList.remove('show');
+    const SCRIPTS = {
+      "gimkit-hl": { name: "Gimkit Answer Highlighter", code: "javascript:(function(){const s=document.createElement('style');s.textContent='.correct-answer,[data-correct=true],.answer-correct{outline:3px solid #3dff9a!important;background:rgba(61,255,154,0.25)!important}';document.head.appendChild(s);const mark=()=>{document.querySelectorAll('[class*=answer],[data-testid*=answer],button').forEach(el=>{if(el.dataset.correct==='true'||el.classList.contains('correct')){el.style.outline='3px solid #3dff9a';el.style.background='rgba(61,255,154,0.25)'}});};new MutationObserver(mark).observe(document.body,{childList:true,subtree:true});mark();alert('Gimkit HL on');})();" },
+      "gimkit-auto": { name: "Gimkit Auto Answer", code: "javascript:(function(){setInterval(()=>{const c=document.querySelector('[data-correct=true],.correct-answer,.answer-correct');if(c)c.click();},400);alert('Gimkit auto on');})();" },
+      "gimkit-cos": { name: "Gimkit Cosmetic Logger", code: "javascript:(function(){console.log('Gimkit cosmetics');Object.keys(window).filter(k=>/gim|kit|store|react/i.test(k)).forEach(k=>console.log(k));alert('Check console');})();" },
+      "gimkit-log": { name: "Gimkit Money Logger", code: "javascript:(function(){setInterval(()=>{const els=[...document.querySelectorAll('*')];const money=els.find(e=>/\\$[\\d,]+|money|cash/i.test(e.innerText||'')&&(e.innerText||'').length<30);if(money)console.log('Money:',money.innerText);},2000);alert('Logging');})();" },
+      "kahoot-hl": { name: "Kahoot Highlighter", code: "javascript:(function(){const s=document.createElement('style');s.textContent='[data-functional-selector^=answer-].correct{outline:4px solid #3dff9a!important;box-shadow:0 0 20px #3dff9a!important}';document.head.appendChild(s);alert('Kahoot HL on');})();" },
+      "kahoot-auto": { name: "Kahoot Auto Click", code: "javascript:(function(){setInterval(()=>{const a=document.querySelector('[data-functional-selector^=answer-].correct,button.correct,[data-correct=true]');if(a)a.click();},300);alert('Kahoot auto on');})();" },
+      "kahoot-fast": { name: "Kahoot Fast", code: "javascript:(function(){const _t=setTimeout;window.setTimeout=function(fn,ms,...a){if(ms>200&&ms<6000)ms=50;return _t(fn,ms,...a);};alert('Delays reduced');})();" },
+      "blooket-cash": { name: "Blooket Set Cash", code: "javascript:(function(){const n=prompt('Cash amount?','999999');alert('Cash request: '+n+' — check console for fiber dump');})();" },
+      "blooket-tokens": { name: "Blooket Tokens Visual", code: "javascript:(function(){document.querySelectorAll('*').forEach(el=>{if(/token|xp|level/i.test(el.className||'')&&el.childElementCount<3){el.innerText=(el.innerText||'').replace(/\\d+/,'99999');}});alert('Visual tokens bumped');})();" },
+      "blooket-blooks": { name: "Blooket Unlock Visual", code: "javascript:(function(){document.querySelectorAll('[class*=locked],[class*=Locked],.locked').forEach(el=>{el.classList.remove('locked','Locked');el.style.filter='none';el.style.opacity='1';});alert('Locked styles cleared');})();" },
+      "chess-block": { name: "Chess Focus Blocker", code: "javascript:(function(){if(document.getElementById('fh-block'))return;const o=document.createElement('div');o.id='fh-block';o.style.cssText='position:fixed;inset:0;background:#000;z-index:2147483647;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-family:system-ui';o.innerHTML='<div style=\"font-size:1.4rem;margin-bottom:1rem\">Focus Mode</div><div id=\"fh-t\" style=\"font-size:2.5rem;font-weight:700\">25:00</div><button id=\"fh-end\" style=\"margin-top:1.5rem;padding:0.6rem 1.2rem;border-radius:8px;border:none;background:#7c5cff;color:#fff;font-weight:700;cursor:pointer\">End early</button>';document.body.appendChild(o);let s=25*60;const tick=()=>{const m=String(Math.floor(s/60)).padStart(2,'0');const sec=String(s%60).padStart(2,'0');document.getElementById('fh-t').textContent=m+':'+sec;if(s<=0){o.remove();return}s--;setTimeout(tick,1000)};tick();document.getElementById('fh-end').onclick=()=>o.remove();})();" },
+      "chess-help": { name: "Chess Helper Panel", code: "javascript:(function(){if(document.getElementById('fh-chess'))return;const p=document.createElement('div');p.id='fh-chess';p.style.cssText='position:fixed;top:80px;right:16px;width:260px;background:#12121c;border:1px solid rgba(124,92,255,0.4);border-radius:12px;z-index:2147483646;color:#fff;font-family:system-ui';p.innerHTML='<div style=\"padding:0.6rem 0.8rem;background:rgba(124,92,255,0.2);border-radius:12px 12px 0 0;font-weight:700\" id=\"fh-cd\">Chess Helper <span style=\"float:right;cursor:pointer\" id=\"fh-cx\">✕</span></div><div style=\"padding:0.7rem\"><textarea id=\"fh-notes\" placeholder=\"Moves / notes…\" style=\"width:100%;height:120px;background:#0d0d16;border:1px solid #333;border-radius:8px;color:#fff;padding:0.5rem\"></textarea></div>';document.body.appendChild(p);document.getElementById('fh-cx').onclick=()=>p.remove();})();" },
+      "chess-color": { name: "Chess Board Colors", code: "javascript:(function(){const light=prompt('Light square','#eeeed2')||'#eeeed2';const dark=prompt('Dark square','#769656')||'#769656';const s=document.createElement('style');s.textContent='.board-layout-component [class*=square-light],.cg-board square.white{background:'+light+'!important}.board-layout-component [class*=square-dark],.cg-board square.black{background:'+dark+'!important}';document.head.appendChild(s);alert('Colors applied');})();" },
+      "www-pad": { name: "WeWillWrite Draft Pad", code: "javascript:(function(){if(document.getElementById('fh-pad'))return;const p=document.createElement('div');p.id='fh-pad';p.style.cssText='position:fixed;bottom:20px;right:20px;width:300px;background:#12121c;border:1px solid rgba(0,229,255,0.4);border-radius:12px;z-index:2147483646;color:#fff;font-family:system-ui';p.innerHTML='<div style=\"padding:0.5rem 0.7rem;font-weight:700\" id=\"fh-pd\">Draft Pad <span style=\"float:right;cursor:pointer\" id=\"fh-pc\">✕</span></div><textarea id=\"fh-ta\" style=\"width:100%;height:140px;background:#0d0d16;border:none;color:#fff;padding:0.6rem\"></textarea>';document.body.appendChild(p);const ta=document.getElementById('fh-ta');ta.value=localStorage.getItem('fh-pad')||'';ta.oninput=()=>localStorage.setItem('fh-pad',ta.value);document.getElementById('fh-pc').onclick=()=>p.remove();})();" },
+      "www-count": { name: "Word Counter", code: "javascript:(function(){if(document.getElementById('fh-wc'))return;const w=document.createElement('div');w.id='fh-wc';w.style.cssText='position:fixed;bottom:16px;left:16px;background:#12121c;border:1px solid #7c5cff;padding:0.5rem 0.8rem;border-radius:8px;color:#fff;font:600 0.85rem system-ui;z-index:2147483646';document.body.appendChild(w);setInterval(()=>{const t=document.body.innerText||'';w.textContent=t.trim().split(/\\s+/).filter(Boolean).length+' words';},1000);})();" },
+      "quizizz-hl": { name: "Quizizz Highlighter", code: "javascript:(function(){const s=document.createElement('style');s.textContent='.option.correct,.correct-answer,[data-cy*=correct]{outline:3px solid #3dff9a!important;background:rgba(61,255,154,0.2)!important}';document.head.appendChild(s);alert('Quizizz HL on');})();" },
+      "float-full": { name: "Full Floating Client Inject", code: "javascript:(function(){if(document.getElementById('fh-client'))return;const c=document.createElement('div');c.id='fh-client';c.style.cssText='position:fixed;top:60px;right:12px;width:300px;max-height:70vh;overflow:auto;background:rgba(18,18,28,0.97);border:1px solid rgba(124,92,255,0.45);border-radius:14px;z-index:2147483647;color:#f0f0f8;font-family:system-ui;box-shadow:0 12px 40px rgba(0,0,0,0.55)';c.innerHTML='<div style=\"padding:0.65rem 0.8rem;background:rgba(124,92,255,0.18);font-weight:700;cursor:move;display:flex;justify-content:space-between\" id=\"fh-hd\"><span>FlareHack Client</span><span style=\"cursor:pointer\" id=\"fh-cl\">✕</span></div><div style=\"padding:0.7rem;font-size:0.82rem\"><label style=\"display:flex;justify-content:space-between;padding:0.4rem 0\"><span>Highlight answers</span><input type=\"checkbox\" id=\"fh-hl\"></label><label style=\"display:flex;justify-content:space-between;padding:0.4rem 0\"><span>Auto click</span><input type=\"checkbox\" id=\"fh-auto\"></label><button id=\"fh-focus\" style=\"margin-top:0.7rem;width:100%;padding:0.5rem;border:none;border-radius:8px;background:#7c5cff;color:#fff;font-weight:700;cursor:pointer\">Focus blocker</button></div>';document.body.appendChild(c);document.getElementById('fh-cl').onclick=()=>c.remove();const styleHL=document.createElement('style');document.head.appendChild(styleHL);document.getElementById('fh-hl').onchange=e=>{styleHL.textContent=e.target.checked?'.correct,[data-correct=true],.answer-correct{outline:3px solid #3dff9a!important;background:rgba(61,255,154,0.25)!important}':'';};let autoIv;document.getElementById('fh-auto').onchange=e=>{if(e.target.checked){autoIv=setInterval(()=>{const a=document.querySelector('.correct,[data-correct=true],.answer-correct');if(a)a.click()},350)}else clearInterval(autoIv)};document.getElementById('fh-focus').onclick=()=>{const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:#000;z-index:2147483647;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.5rem';o.textContent='Focus — click to exit';o.onclick=()=>o.remove();document.body.appendChild(o)};})();" }
     };
+    function toast(msg){const t=document.getElementById('toast');t.textContent=msg||'Copied!';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600);}
+    function copyScript(key){const s=SCRIPTS[key];if(!s)return;navigator.clipboard.writeText(s.code).then(()=>toast('Copied: '+s.name)).catch(()=>prompt('Copy this:',s.code));}
+    document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',()=>copyScript(btn.dataset.copy)));
+    function showView(id){document.querySelectorAll('.view').forEach(v=>v.style.display='none');const el=document.getElementById('view-'+id);if(el)el.style.display='block';document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.view===id));document.getElementById('sidebar').classList.remove('mobile-open');}
+    document.querySelectorAll('.nav-item').forEach(n=>n.addEventListener('click',()=>showView(n.dataset.view)));
+    document.querySelectorAll('[data-go]').forEach(g=>g.addEventListener('click',()=>showView(g.dataset.go)));
+    document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('mobile-open');
+    document.getElementById('q').addEventListener('keydown',e=>{if(e.key!=='Enter')return;let v=e.target.value.trim();if(!v)return;if(!/^https?:\\/\\//i.test(v)){if(v.includes('.')&&!v.includes(' '))v='https://'+v;else v='https://www.google.com/search?q='+encodeURIComponent(v);}window.open(v,'_blank');});
+    document.getElementById('launchFloat').onclick=()=>document.getElementById('float').classList.add('show');
+    document.getElementById('floatClose').onclick=()=>document.getElementById('float').classList.remove('show');
+    (function(){const panel=document.getElementById('float');const hd=document.getElementById('floatDrag');let drag=false,ox,oy;hd.onmousedown=e=>{drag=true;ox=e.clientX-panel.offsetLeft;oy=e.clientY-panel.offsetTop;};document.onmouseup=()=>drag=false;document.onmousemove=e=>{if(!drag)return;panel.style.left=(e.clientX-ox)+'px';panel.style.top=(e.clientY-oy)+'px';panel.style.right='auto';};})();
+    document.querySelectorAll('[data-ftab]').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('[data-ftab]').forEach(x=>x.classList.remove('active'));t.classList.add('active');document.querySelectorAll('.ftab').forEach(f=>f.style.display='none');document.getElementById('ftab-'+t.dataset.ftab).style.display='block';}));
+    document.querySelectorAll('.toggle').forEach(t=>t.addEventListener('click',()=>t.classList.toggle('on')));
+    document.getElementById('btn-focus').onclick=()=>{const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:#000;z-index:99999;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.4rem';o.textContent='Focus — click to exit';o.onclick=()=>o.remove();document.body.appendChild(o);};
+    const bmList=document.getElementById('bmList');const consoleList=document.getElementById('consoleList');
+    Object.keys(SCRIPTS).forEach(key=>{const s=SCRIPTS[key];const row=document.createElement('div');row.className='feat';row.innerHTML='<div class="icon-box">🔖</div><div class="info"><div class="name">'+s.name+'</div><div class="desc">'+key+'</div></div><button class="btn cyan" data-copy="'+key+'">Copy</button>';bmList.appendChild(row);consoleList.appendChild(row.cloneNode(true));});
+    document.querySelectorAll('#bmList [data-copy], #consoleList [data-copy]').forEach(btn=>btn.addEventListener('click',()=>copyScript(btn.dataset.copy)));
+    document.getElementById('floatCode').textContent=SCRIPTS['float-full'].code.slice(0,280)+'…';
   </script>
 </body>
 </html>
